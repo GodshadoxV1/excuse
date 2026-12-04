@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pardonne-moi 🙏</title>
+  <meta name="description" content="10 raisons de me pardonner" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
+  <style>
+    :root {
+      --bg1: #fff1f2;
+      --bg2: #fde2e4;
+      --accent: #e11d48;
+      --accent-soft: #fb7185;
+      --text: #3f1d2b;
+      --muted: #7a5566;
+      --card: #ffffffd9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Cœurs flottants en arrière-plan */
+    .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .heart {
+      position: absolute; bottom: -40px; font-size: 20px; opacity: .55;
+      animation: float linear forwards;
+    }
+    @keyframes float {
+      to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+
+    main { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+
+    /* Intro */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; gap: 22px;
+    }
+    .hero .emoji { font-size: 72px; animation: bob 2.4s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-10px); } }
+    h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.15; }
+    h1 span { color: var(--accent); }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 520px; }
+
+    .btn {
+      border: none; cursor: pointer; font: inherit; font-weight: 600;
+      padding: 14px 30px; border-radius: 999px; font-size: 1.05rem;
+      background: var(--accent); color: #fff;
+      box-shadow: 0 8px 20px #e11d4840; transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 26px #e11d4855; }
+    .btn.secondary { background: #fff; color: var(--accent); box-shadow: 0 6px 16px #0000001a; }
+
+    /* Raisons */
+    #raisons { display: none; padding-top: 60px; }
+    #raisons.show { display: block; }
+    .section-title { text-align: center; font-size: 1.9rem; margin-bottom: 8px; }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 30px; }
+
+    .progress { height: 8px; background: #fff; border-radius: 99px; overflow: hidden; margin-bottom: 30px; }
+    .progress div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-soft), var(--accent)); transition: width .5s ease; }
+
+    .reason {
+      display: flex; gap: 18px; align-items: flex-start;
+      background: var(--card); backdrop-filter: blur(6px);
+      border-radius: 20px; padding: 22px 24px; margin-bottom: 18px;
+      box-shadow: 0 10px 30px #e11d4814;
+      opacity: 0; transform: translateY(30px) scale(.97);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reason.visible { opacity: 1; transform: none; }
+    .reason.hidden { display: none; }
+    .num {
+      flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 700; font-size: 1.2rem;
+      background: linear-gradient(135deg, var(--accent-soft), var(--accent)); color: #fff;
+    }
+    .reason h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .reason p { color: var(--muted); }
+    .reason .icon { margin-right: 6px; }
+
+    .next-wrap { text-align: center; margin-top: 10px; }
+
+    /* Question finale */
+    #final { display: none; text-align: center; padding: 70px 0 20px; }
+    #final.show { display: block; }
+    #final h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin-bottom: 12px; }
+    #final p { color: var(--muted); margin-bottom: 30px; }
+    .choices { position: relative; display: flex; justify-content: center; gap: 20px; min-height: 70px; }
+    #no { position: relative; transition: left .25s, top .25s; }
+
+    /* Message de réussite */
+    #yay {
+      position: fixed; inset: 0; z-index: 10; display: none;
+      align-items: center; justify-content: center; flex-direction: column; gap: 16px;
+      background: #fff1f2f2; text-align: center; padding: 20px;
+    }
+    #yay.show { display: flex; animation: fade .5s ease; }
+    @keyframes fade { from { opacity: 0; } }
+    #yay .big { font-size: 90px; animation: bob 1.6s ease-in-out infinite; }
+    #yay h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--accent); }
+    #yay p { color: var(--muted); max-width: 480px; font-size: 1.1rem; }
+
+    footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 30px 0; position: relative; z-index: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .heart, .hero .emoji, #yay .big { animation: none; }
+      .reason { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero">
+      <div class="emoji">🥺</div>
+      <h1>Je suis <span>vraiment désolé(e)</span></h1>
+      <p>J'ai commis une faute, et je le sais. Plutôt que de longs discours, je t'ai préparé 10 raisons de me pardonner. Prends le temps de les lire… une par une. 💕</p>
+      <button class="btn" id="start">Voir les 10 raisons</button>
+    </section>
+
+    <section id="raisons">
+      <h2 class="section-title">10 raisons de me pardonner</h2>
+      <p class="section-sub">Clique sur « Raison suivante » pour les découvrir</p>
+      <div class="progress"><div id="bar"></div></div>
+      <div id="list"></div>
+      <div class="next-wrap">
+        <button class="btn" id="next">Raison suivante ➜</button>
+      </div>
+    </section>
+
+    <section id="final">
+      <h2>Alors… tu me pardonnes ? 🙏</h2>
+      <p>Je promets de faire mieux. Vraiment.</p>
+      <div class="choices">
+        <button class="btn" id="yes">Oui 💖</button>
+        <button class="btn secondary" id="no">Non 😢</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="yay" role="dialog" aria-live="polite">
+    <div class="big">🥰</div>
+    <h2>Merci, du fond du cœur !</h2>
+    <p>Tu viens de rendre quelqu'un très heureux. Je te promets de mériter ce pardon chaque jour. 💕</p>
+    <button class="btn secondary" id="close">Fermer</button>
+  </div>
+
+  <footer>Fait avec 💌 et beaucoup de regrets</footer>
+
+  <script>
+    const reasons = [
+      { icon: "💡", title: "Je reconnais mon erreur", text: "Je ne cherche pas d'excuses ni à me justifier. J'ai eu tort, et je l'assume entièrement." },
+      { icon: "💔", title: "Je regrette sincèrement", text: "Ce n'est pas juste pour la forme : te savoir blessé(e) me fait vraiment mal." },
+      { icon: "📚", title: "J'ai appris la leçon", text: "Cette erreur m'a fait réfléchir. Je comprends maintenant ce qui n'allait pas et pourquoi." },
+      { icon: "🤝", title: "Notre lien vaut plus qu'une erreur", text: "Ce qu'on partage est bien plus fort et plus précieux qu'un faux pas." },
+      { icon: "🌱", title: "Je vais changer", text: "Je ne me contente pas de mots : je vais agir différemment, et tu le verras." },
+      { icon: "👂", title: "Je suis prêt(e) à t'écouter", text: "Si tu as besoin de parler, de vider ton sac ou de me dire ce que tu ressens, je suis là, sans me défendre." },
+      { icon: "🎁", title: "Je vais me rattraper", text: "Je compte bien te prouver, par des gestes concrets, que tu as eu raison de me donner une seconde chance." },
+      { icon: "😊", title: "Tes sourires me manquent", text: "Sans toi, ou avec toi fâché(e), rien n'a vraiment le même goût." },
+      { icon: "🕊️", title: "Le pardon fait du bien à tous les deux", text: "Garder de la rancœur, c'est lourd. Le pardon nous libère et nous permet d'avancer ensemble." },
+      { icon: "❤️", title: "Parce que tu comptes énormément pour moi", text: "Tout simplement. Tu es important(e), et je ne veux pas te perdre pour une bêtise." }
+    ];
+
+    const list = document.getElementById("list");
+    reasons.forEach((r, i) => {
+      const el = document.createElement("article");
+      el.className = "reason hidden";
+      el.innerHTML = `
+        <div class="num">${i + 1}</div>
+        <div>
+          <h3><span class="icon">${r.icon}</span>${r.title}</h3>
+          <p>${r.text}</p>
+        </div>`;
+      list.appendChild(el);
+    });
+
+    const cards = [...document.querySelectorAll(".reason")];
+    const bar = document.getElementById("bar");
+    const nextBtn = document.getElementById("next");
+    let shown = 0;
+
+    function showNext() {
+      if (shown >= cards.length) return;
+      const card = cards[shown];
+      card.classList.remove("hidden");
+      requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add("visible")));
+      shown++;
+      bar.style.width = (shown / cards.length * 100) + "%";
+      setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
+      if (shown === cards.length) {
+        nextBtn.textContent = "Une dernière question… 💌";
+        nextBtn.onclick = () => {
+          nextBtn.parentElement.style.display = "none";
+          document.getElementById("final").classList.add("show");
+          document.getElementById("final").scrollIntoView({ behavior: "smooth" });
+        };
+      }
+    }
+
+    document.getElementById("start").onclick = () => {
+      document.getElementById("raisons").classList.add("show");
+      showNext();
+    };
+    nextBtn.onclick = showNext;
+
+    // Le bouton « Non » s'enfuit 😄
+    const noBtn = document.getElementById("no");
+    const noTexts = ["Non 😢", "Tu es sûr(e) ? 🥺", "Vraiment ? 😭", "Réfléchis encore 🙏", "Allez… 💔", "S'il te plaît 🥹"];
+    let noCount = 0;
+    function flee() {
+      noCount++;
+      noBtn.textContent = noTexts[noCount % noTexts.length];
+      const x = (Math.random() - 0.5) * Math.min(window.innerWidth - 160, 500);
+      const y = (Math.random() - 0.5) * 160;
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      const yes = document.getElementById("yes");
+      const scale = Math.min(1 + noCount * 0.12, 2);
+      yes.style.transform = `scale(${scale})`;
+    }
+    noBtn.addEventListener("mouseenter", flee);
+    noBtn.addEventListener("click", (e) => { e.preventDefault(); flee(); });
+
+    // Oui !
+    document.getElementById("yes").onclick = () => {
+      document.getElementById("yay").classList.add("show");
+      for (let i = 0; i < 40; i++) setTimeout(spawnHeart, i * 60);
+    };
+    document.getElementById("close").onclick = () => document.getElementById("yay").classList.remove("show");
+
+    // Cœurs flottants
+    const heartsBox = document.getElementById("hearts");
+    const heartEmojis = ["💖", "💕", "💗", "💓", "🌸", "✨"];
+    function spawnHeart() {
+      const h = document.createElement("span");
+      h.className = "heart";
+      h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = 14 + Math.random() * 22 + "px";
+      h.style.animationDuration = 6 + Math.random() * 6 + "s";
+      heartsBox.appendChild(h);
+      setTimeout(() => h.remove(), 13000);
+    }
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInterval(spawnHeart, 700);
+    }
+  </script>
+</body>
+</html>
