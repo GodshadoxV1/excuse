@@ -38,7 +38,7 @@ Si le lien affiche une erreur 404 :
 
 1. Va dans **Settings → Pages** du dépôt : https://github.com/GodshadoxV1/excuse/settings/pages
 2. Dans **Source**, choisis « Deploy from a branch ».
-3. Dans **Branch**, choisis `excuseWeb` et le dossier `/ (root)`, puis clique sur **Save**.
+3. Dans **Branch**, choisis `main` et le dossier `/ (root)`, puis clique sur **Save**.
 4. Attends 1 à 2 minutes, puis ouvre le lien.
 
 Après une modification, si l'ancienne version s'affiche encore, recharge la page en vidant le cache (sur téléphone : ferme l'onglet et rouvre le lien).
