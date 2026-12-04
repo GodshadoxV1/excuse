@@ -57,6 +57,7 @@
       --print: "Big Shoulders Display", "Arial Narrow", sans-serif;
       --hand: "Kalam", "Segoe Print", cursive;
       --ease-out: cubic-bezier(.16, 1, .3, 1);
+      --spring: linear(0, 0.021, 0.077, 0.157, 0.252, 0.355, 0.461, 0.563, 0.659, 0.746, 0.824, 0.890, 0.945, 0.990, 1.024, 1.049, 1.067, 1.078, 1.083, 1.083, 1.080, 1.075, 1.068, 1.059, 1.051, 1.042, 1.033, 1.026, 1.019, 1.013, 1.007, 1.003, 1, 0.997, 0.995, 0.994, 0.993, 0.993, 0.993, 0.993, 1);
       --board-hi: #27504a;
       --rose-deep: #d76a87;
       --stub-empty: #3a5b55;
@@ -172,7 +173,7 @@
     .scribble svg { position: absolute; left: -2%; width: 104%; bottom: .16em; height: .16em; overflow: visible; }
     .scribble path { fill: none; stroke: var(--rouge); stroke-width: 3; stroke-linecap: round;
       stroke-dasharray: 260; }
-    .opened .scribble path { stroke-dashoffset: 260; animation: draw 1s 1.1s var(--ease-out) forwards; }
+    .opened .scribble path { stroke-dashoffset: 260; animation: draw .9s .9s var(--ease-out) forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     .hero p.lead { font-size: 1.2rem; line-height: 1.5; color: var(--ink); max-width: 38ch; }
     .to-from { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.4rem; }
@@ -244,7 +245,7 @@
       transition: transform .45s var(--ease-out);
     }
     .souches li.lue { background: var(--rose); color: var(--ink); }
-    .souches li.lue::before { transform: translateX(-50%) scale(1); }
+    .souches li.lue::before { transform: translateX(-50%) scale(1); transition-timing-function: var(--spring); transition-duration: .7s; }
 
     #list { display: grid; gap: 1.4rem; }
     .tilt { transform: perspective(900px) rotate(var(--r, 0deg)) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .5s var(--ease-out); }
@@ -254,21 +255,15 @@
     .reason .field .hand { font-size: 1.45rem; line-height: 1.15; }
     .reason .face p { font-size: 1.14rem; line-height: 1.5; color: var(--ink); max-width: 46ch; }
     .reason.hidden { display: none; }
-    .reason.arrive { animation: tear .75s var(--ease-out) both; }
-    @keyframes tear {
-      from { opacity: 0; transform: perspective(900px) translate(-.6rem, -2.2rem) rotate(-7deg) rotateX(18deg); filter: blur(2px); }
-      55% { opacity: 1; filter: none; }
-      78% { transform: perspective(900px) translateY(.25rem) rotate(calc(var(--r) + .8deg)); }
-      to { transform: perspective(900px) rotate(var(--r)); }
-    }
-    .reason.arrive .num { animation: stampin .45s .2s cubic-bezier(.2, 1.4, .4, 1) both; }
-    .reason.arrive .field .hand { animation: write 1s .35s var(--ease-out) both; }
-    .reason.arrive .face p { animation: rise .6s .85s var(--ease-out) both; }
+    .reason { will-change: transform; }
+    .reason.arrive .num { animation: stampin .7s .25s var(--spring) both; }
+    .reason.arrive .field .hand { animation: write 1.1s .35s cubic-bezier(.45, .05, .25, 1) both; }
+    .reason.arrive .face p { animation: rise .8s .8s var(--ease-out) both; }
     @keyframes stampin { from { opacity: 0; transform: scale(1.9); } }
     @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
     #raisons.show .section-head { animation: rise .7s var(--ease-out) both; }
     #raisons.show .souches { animation: rise .7s .15s var(--ease-out) both; }
-    .souches li.lue { animation: punch .5s var(--ease-out); }
+    .souches li.lue { animation: punch .7s var(--spring); }
     @keyframes punch { 30% { transform: translateY(3px) scale(.9); } }
 
     .next-wrap { text-align: center; margin-top: 2rem; }
@@ -277,7 +272,7 @@
     #final { display: none; padding-top: 3.5rem; }
     #final.show { display: block; }
     #final .ticket { --stub: 4.75rem; }
-    #final.show .ticket { animation: unfold .9s var(--ease-out) both; }
+    #final.show .ticket { animation: unfold 1.1s var(--spring) both; }
     #final.show .ticket.done { animation: thump .5s .4s ease-out both; }
     @keyframes thump { 30% { transform: translateY(5px) rotate(.8deg); } 60% { transform: translateY(-2px) rotate(-.4deg); } }
     #final .face { padding: 1.8rem 1.5rem 1.8rem 1.5rem; }
@@ -316,12 +311,17 @@
 
     /* ───────── Entrée du carnet ───────── */
     @keyframes unfold { from { opacity: 0; transform: translateY(3rem) rotate(-4deg) scale(.92); } }
-    .opened .carnet { animation: unfold 1s var(--ease-out) both; }
+    .opened:not(.landed) .carnet { animation: unfold 1.1s var(--spring) both; }
+    .opened .hero .face > h1 { animation: writeh .9s .15s cubic-bezier(.45, .05, .25, 1) both; }
+    @keyframes writeh { from { clip-path: inset(-20% 100% -20% -5%); } to { clip-path: inset(-20% -5% -20% -5%); } }
+    .opened .hero .face > .lead { animation: none; }
+    .lead .w { display: inline-block; }
+    .opened .lead .w { animation: rise .55s calc(.55s + var(--i) * 24ms) var(--ease-out) both; }
     .opened .hero .face > * { animation: rise .7s var(--ease-out) both; }
     .opened .hero .face > :nth-child(1) { animation-delay: .25s; }
     .opened .hero .face > :nth-child(2) { animation-delay: .45s; }
-    .opened .hero .face > :nth-child(3) { animation-delay: .6s; }
-    .opened .hero .face > :nth-child(4) { animation-delay: .75s; }
+    .opened .hero .face > :nth-child(3) { animation-delay: 1.2s; }
+    .opened .hero .face > :nth-child(4) { animation-delay: 1.35s; }
 
     /* ───────── L’enveloppe ───────── */
     #enveloppe { display: none; }
@@ -389,10 +389,34 @@
     .opening .env-flap { transform: rotateX(180deg); transition-delay: .2s; }
     .flap-back .env-flap { z-index: 1; }
     .letter-out .env-letter { transform: translateY(-58%) rotate(-2deg); }
-    .leaving #enveloppe { animation: leave .55s var(--ease-in, ease-in) forwards; }
-    @keyframes leave { to { opacity: 0; transform: scale(1.08); filter: blur(4px); } }
+    .leaving #enveloppe { animation: leave .6s cubic-bezier(.5, 0, .75, 0) forwards; }
+    @keyframes leave { to { opacity: 0; transform: translateY(2.5rem) scale(.97); } }
     .opening .env-hint, .opening .env-title { animation: fadeout .4s forwards; }
     @keyframes fadeout { to { opacity: 0; } }
+
+    /* Les tickets qui jaillissent de l’enveloppe */
+    .mini {
+      position: absolute; left: 50%; top: 52%; width: 24%; aspect-ratio: 2.1; z-index: 2;
+      translate: -50% -50%; display: grid; place-items: center; pointer-events: none;
+      background: var(--rose); border-radius: 3px;
+      font-family: var(--print); font-weight: 800; font-size: clamp(.75rem, 2.6vw, .95rem); color: var(--rouge);
+      -webkit-mask:
+        radial-gradient(circle 5px at 0 50%, var(--mask-off) 96%, var(--mask-on)) left / 51% 100% no-repeat,
+        radial-gradient(circle 5px at 100% 50%, var(--mask-off) 96%, var(--mask-on)) right / 51% 100% no-repeat;
+              mask:
+        radial-gradient(circle 5px at 0 50%, var(--mask-off) 96%, var(--mask-on)) left / 51% 100% no-repeat,
+        radial-gradient(circle 5px at 100% 50%, var(--mask-off) 96%, var(--mask-on)) right / 51% 100% no-repeat;
+      will-change: transform;
+    }
+    .mini.jaune { background: var(--jaune); }
+    .mini.out { z-index: 6; }
+    /* Le carnet qui vole de l’enveloppe jusqu’à sa place */
+    .env-letter.flyer {
+      position: fixed; right: auto; z-index: 40; pointer-events: none; transform-origin: 0 0; transition: none;
+      background: var(--rose); border-radius: 5px;
+      box-shadow: 0 .8rem 1.4rem color-mix(in srgb, var(--shadow) 35%, transparent);
+      will-change: transform;
+    }
 
     /* Cœurs de papier après le « Oui » */
     .flutter { position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
@@ -409,7 +433,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reason.arrive, .reason.arrive *, .done .granted, .done #yay, .opened .carnet, .opened .hero .face > *,
+      .reason.arrive, .reason.arrive *, .done .granted, .done #yay, .opened .carnet, .opened .hero .face > *, .opened .lead .w,
       #final.show .ticket, #raisons.show *, .souches li.lue, .env-btn, .envelope, .env-seal, .env-title, .env-hint { animation: none !important; }
       .tilt { transition: none; }
       .done .granted { opacity: .85; }
@@ -540,25 +564,103 @@
     const root = document.documentElement;
     const today = new Date().toLocaleDateString("fr-FR").replaceAll("/", ".");
     $("env-date").textContent = today;
-    let opening = false;
-    const openTimers = [];
-    function finishOpening() {
+    const SPRING = "linear(0, 0.021, 0.077, 0.157, 0.252, 0.355, 0.461, 0.563, 0.659, 0.746, 0.824, 0.890, 0.945, 0.990, 1.024, 1.049, 1.067, 1.078, 1.083, 1.083, 1.080, 1.075, 1.068, 1.059, 1.051, 1.042, 1.033, 1.026, 1.019, 1.013, 1.007, 1.003, 1, 0.997, 0.995, 0.994, 0.993, 0.993, 0.993, 0.993, 1)";
+    let opening = false, opened = false;
+    const timers = [], anims = [];
+    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    // Les mots de l’accueil apparaissent un par un
+    if (!reduceMotion) {
+      const lead = document.querySelector(".hero .lead");
+      const words = lead.textContent.split(" ");
+      lead.textContent = "";
+      words.forEach((w, i) => {
+        const sp = document.createElement("span");
+        sp.className = "w"; sp.style.setProperty("--i", i); sp.textContent = w;
+        lead.append(sp, i < words.length - 1 ? " " : "");
+      });
+    }
+
+    function finishOpening(landed) {
+      if (opened) return;
+      opened = true;
       root.classList.remove("sealed", "opening", "flap-back", "letter-out", "leaving");
       root.classList.add("opened");
+      if (landed) root.classList.add("landed");
       scrollTo(0, 0);
       $("title").focus({ preventScroll: true });
     }
+    function skipOpening() {
+      timers.forEach(clearTimeout);
+      anims.forEach((a) => a.cancel());
+      document.querySelectorAll(".mini, .flyer").forEach((e) => e.remove());
+      finishOpening(false);
+    }
+
+    // 1. Les dix tickets jaillissent en éventail
+    function burst() {
+      const env = document.querySelector(".envelope");
+      const letter = document.querySelector(".env-letter");
+      const W = env.offsetWidth, H = env.offsetHeight;
+      for (let i = 0; i < 10; i++) {
+        const m = document.createElement("div");
+        m.className = "mini" + (i % 4 === 3 ? " jaune" : "");
+        m.textContent = "N° " + pad(i + 1);
+        m.setAttribute("aria-hidden", "true");
+        env.insertBefore(m, letter);
+        const side = (i - 4.5) / 4.5;
+        const x = side * W * .62 + rand(-12, 12);
+        const peak = H * rand(1.05, 1.5);
+        const r = side * 38 + rand(-8, 8);
+        const duration = rand(1900, 2400), delay = i * 55;
+        anims.push(m.animate([
+          { transform: "translate(0, 0) rotate(0deg) scale(.9)", opacity: 1, easing: "cubic-bezier(.15, .8, .3, 1)" },
+          { transform: `translate(${x * .6}px, ${-peak}px) rotate(${r}deg) scale(1)`, opacity: 1, offset: .38, easing: "cubic-bezier(.45, 0, .8, .55)" },
+          { transform: `translate(${x}px, ${H * 1.5}px) rotate(${r * 2.4}deg) scale(.95)`, opacity: 1, offset: .85 },
+          { transform: `translate(${x * 1.1}px, ${H * 1.75}px) rotate(${r * 2.7}deg) scale(.95)`, opacity: 0 }
+        ], { duration, delay, fill: "both" }));
+        later(delay + duration * .2, () => m.classList.add("out"));
+      }
+    }
+
+    // 2. Le carnet sort de l’enveloppe et vole jusqu’à sa place
+    function fly() {
+      const letter = document.querySelector(".env-letter");
+      const from = letter.getBoundingClientRect();
+      const to = document.querySelector(".hero .ticket").getBoundingClientRect();
+      const f = letter.cloneNode(true);
+      f.classList.add("flyer");
+      f.style.visibility = "";
+      f.setAttribute("aria-hidden", "true");
+      Object.assign(f.style, { left: from.left + "px", top: from.top + "px", width: from.width + "px", height: from.height + "px" });
+      document.body.appendChild(f);
+      letter.style.visibility = "hidden";
+      root.classList.add("leaving");
+      const dx = to.left - from.left, dy = to.top - from.top;
+      const sx = to.width / from.width, sy = to.height / from.height;
+      [...f.children].forEach((c) => c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: "ease-in", fill: "forwards" }));
+      const a = f.animate([
+        { transform: "translate(0, 0) scale(1, 1) rotate(-2deg)" },
+        { transform: `translate(${dx * .5}px, ${dy * .5 - 30}px) scale(${(1 + sx) / 2}, ${(1 + sy) / 2}) rotate(3deg)`, offset: .5 },
+        { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy}) rotate(0deg)` }
+      ], { duration: 900, easing: "cubic-bezier(.65, 0, .25, 1)", fill: "forwards" });
+      anims.push(a);
+      a.onfinish = () => {
+        finishOpening(true);
+        f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: "ease-out", fill: "forwards" }).onfinish = () => f.remove();
+      };
+    }
+
     $("open-letter").onclick = () => {
-      if (opening) { openTimers.forEach(clearTimeout); return finishOpening(); }
+      if (opening) return skipOpening();
       opening = true;
-      if (reduceMotion) return finishOpening();
+      if (reduceMotion) return finishOpening(false);
       root.classList.add("opening");
-      openTimers.push(
-        setTimeout(() => root.classList.add("flap-back"), 700),
-        setTimeout(() => root.classList.add("letter-out"), 1050),
-        setTimeout(() => root.classList.add("leaving"), 2050),
-        setTimeout(finishOpening, 2600)
-      );
+      later(700, () => root.classList.add("flap-back"));
+      later(850, burst);
+      later(1150, () => root.classList.add("letter-out"));
+      later(2300, fly);
     };
 
     // Inclinaison des tickets sous la souris
@@ -618,12 +720,18 @@
       card.classList.remove("hidden");
       if (!reduceMotion) {
         card.classList.add("arrive");
-        setTimeout(() => card.classList.remove("arrive"), 1600);
+        setTimeout(() => card.classList.remove("arrive"), 1900);
+        const r = parseFloat(card.style.getPropertyValue("--r")) || 0;
+        card.animate([
+          { transform: `perspective(900px) translate(-24px, -64px) rotate(${r - 8}deg) rotateX(20deg) scale(.94)` },
+          { transform: `perspective(900px) translate(0, 0) rotate(${r}deg) rotateX(0deg) scale(1)` }
+        ], { duration: 1100, easing: SPRING });
+        card.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: "ease-out" });
       }
       stubs[shown].classList.add("lue");
       shown++;
       $("count").textContent = `${shown} raison${shown > 1 ? "s" : ""} sur 10`;
-      setTimeout(() => card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }), 60);
+      requestAnimationFrame(() => card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }));
       if (shown === cards.length) {
         nextBtn.textContent = "Une dernière question…";
         nextBtn.onclick = () => {
