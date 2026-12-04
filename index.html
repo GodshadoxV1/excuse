@@ -147,10 +147,12 @@
       font-size: clamp(2.3rem, 9vw, 3.7rem); line-height: 1.12; letter-spacing: -.01em;
       text-wrap: balance; margin: .4rem 0 1.1rem;
     }
+    h1:focus { outline: none; }
     .scribble { position: relative; white-space: nowrap; color: var(--rouge); }
     .scribble svg { position: absolute; left: -2%; width: 104%; bottom: .16em; height: .16em; overflow: visible; }
     .scribble path { fill: none; stroke: var(--rouge); stroke-width: 3; stroke-linecap: round;
-      stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw .9s .5s var(--ease-out) forwards; }
+      stroke-dasharray: 260; }
+    .opened .scribble path { stroke-dashoffset: 260; animation: draw 1s 1.1s var(--ease-out) forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     .hero p.lead { font-size: 1.2rem; line-height: 1.5; color: var(--ink); max-width: 38ch; }
     .to-from { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.4rem; }
@@ -227,17 +229,29 @@
     .souches li.lue::before { transform: translateX(-50%) scale(1); }
 
     #list { display: grid; gap: 1.4rem; }
-    .reason { --r: 0deg; transform: rotate(var(--r)); }
+    .tilt { transform: perspective(900px) rotate(var(--r, 0deg)) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .5s var(--ease-out); }
+    .reason { --r: 0deg; }
+    .reason .field .hand { display: inline-block; }
     .reason .face h3 { font-size: 1rem; margin-bottom: .55rem; }
     .reason .field .hand { font-size: 1.45rem; line-height: 1.15; }
     .reason .face p { font-size: 1.14rem; line-height: 1.5; color: var(--ink); max-width: 46ch; }
     .reason.hidden { display: none; }
     .reason.arrive { animation: tear .75s var(--ease-out) both; }
     @keyframes tear {
-      from { opacity: 0; transform: translate(-.6rem, -1.6rem) rotate(-5deg); filter: blur(2px); }
-      60% { opacity: 1; filter: none; }
-      to { transform: rotate(var(--r)); }
+      from { opacity: 0; transform: perspective(900px) translate(-.6rem, -2.2rem) rotate(-7deg) rotateX(18deg); filter: blur(2px); }
+      55% { opacity: 1; filter: none; }
+      78% { transform: perspective(900px) translateY(.25rem) rotate(calc(var(--r) + .8deg)); }
+      to { transform: perspective(900px) rotate(var(--r)); }
     }
+    .reason.arrive .num { animation: stampin .45s .2s cubic-bezier(.2, 1.4, .4, 1) both; }
+    .reason.arrive .field .hand { animation: write 1s .35s var(--ease-out) both; }
+    .reason.arrive .face p { animation: rise .6s .85s var(--ease-out) both; }
+    @keyframes stampin { from { opacity: 0; transform: scale(1.9); } }
+    @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    #raisons.show .section-head { animation: rise .7s var(--ease-out) both; }
+    #raisons.show .souches { animation: rise .7s .15s var(--ease-out) both; }
+    .souches li.lue { animation: punch .5s var(--ease-out); }
+    @keyframes punch { 30% { transform: translateY(3px) scale(.9); } }
 
     .next-wrap { text-align: center; margin-top: 2rem; }
 
@@ -245,6 +259,9 @@
     #final { display: none; padding-top: 3.5rem; }
     #final.show { display: block; }
     #final .ticket { --stub: 4.75rem; }
+    #final.show .ticket { animation: unfold .9s var(--ease-out) both; }
+    #final.show .ticket.done { animation: thump .5s .4s ease-out both; }
+    @keyframes thump { 30% { transform: translateY(5px) rotate(.8deg); } 60% { transform: translateY(-2px) rotate(-.4deg); } }
     #final .face { padding: 1.8rem 1.5rem 1.8rem 1.5rem; }
     #final h2 {
       font-family: var(--hand); font-weight: 700;
@@ -278,6 +295,86 @@
 
     footer { text-align: center; color: var(--on-board-soft); font-size: 1rem; padding: 2rem 1rem 2.5rem; }
 
+    /* ───────── Entrée du carnet ───────── */
+    @keyframes unfold { from { opacity: 0; transform: translateY(3rem) rotate(-4deg) scale(.92); } }
+    .opened .carnet { animation: unfold 1s var(--ease-out) both; }
+    .opened .hero .face > * { animation: rise .7s var(--ease-out) both; }
+    .opened .hero .face > :nth-child(1) { animation-delay: .25s; }
+    .opened .hero .face > :nth-child(2) { animation-delay: .45s; }
+    .opened .hero .face > :nth-child(3) { animation-delay: .6s; }
+    .opened .hero .face > :nth-child(4) { animation-delay: .75s; }
+
+    /* ───────── L'enveloppe ───────── */
+    #enveloppe { display: none; }
+    .sealed #enveloppe { display: grid; min-height: 100svh; place-items: center; align-content: center; gap: 1.8rem; padding: 2rem 1rem; text-align: center; }
+    .sealed main, .sealed footer { display: none; }
+    .env-title { font-family: var(--print); font-weight: 800; text-transform: uppercase; color: var(--on-board);
+      font-size: clamp(2rem, 8vw, 3rem); line-height: .95; animation: rise .8s var(--ease-out) both; }
+    .env-hint { color: var(--on-board-soft); font-size: 1.15rem; animation: rise .8s .5s var(--ease-out) both; }
+    .env-btn { all: unset; cursor: pointer; display: block; width: min(88vw, 30rem); -webkit-tap-highlight-color: transparent; animation: arrive 1s .15s var(--ease-out) both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(-40vh) rotate(-14deg); } 70% { transform: translateY(.6rem) rotate(2deg); } }
+    .env-btn:focus-visible .envelope { outline: 3px solid var(--jaune); outline-offset: 10px; border-radius: 8px; }
+    .envelope { position: relative; aspect-ratio: 1.55; perspective: 1400px;
+      filter: drop-shadow(0 1rem 1.4rem rgb(0 0 0 / .38)) drop-shadow(0 2px 2px rgb(0 0 0 / .25));
+      animation: bob 4.5s 1.2s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-8px) rotate(.8deg); } }
+    .sealed:not(.opening) .env-btn:hover .env-flap { transform: rotateX(18deg); }
+    .env-back { position: absolute; inset: 0; border-radius: 6px; background: #c99a12; }
+    .env-letter {
+      position: absolute; left: 6%; right: 6%; top: 6%; height: 86%; z-index: 2;
+      display: grid; grid-template-columns: 24% 1fr; border-radius: 4px; text-align: left;
+      background: var(--rose); box-shadow: 0 1px 3px rgb(0 0 0 / .25);
+      transition: transform 1.1s var(--ease-out), opacity .5s;
+    }
+    .env-letter .el-stub { display: grid; place-items: center; border-right: 3px dotted rgb(43 18 22 / .35); }
+    .env-letter .el-stub b { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--print); font-weight: 800; color: var(--rouge); font-size: 1.2rem; letter-spacing: .06em; }
+    .env-letter .el-face { padding: 9% 8%; display: grid; align-content: start; gap: .2rem; }
+    .env-letter .el-face .hand { font-family: var(--hand); font-weight: 700; font-size: clamp(1.3rem, 5vw, 1.9rem); line-height: 1.05; color: var(--ink); }
+    .env-front, .env-flap {
+      background-color: var(--jaune);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    }
+    .env-front { position: absolute; inset: 0; z-index: 3; border-radius: 6px; clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+    .env-front::before { content: ""; position: absolute; inset: 0; background: rgb(150 100 0 / .12); clip-path: polygon(0 100%, 50% 46%, 100% 100%); }
+    .env-flap {
+      position: absolute; left: 0; right: 0; top: 0; height: 60%; z-index: 4;
+      background-color: #ffdb55; transform-origin: 50% 0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transition: transform .9s cubic-bezier(.55, 0, .2, 1);
+    }
+    .env-flap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgb(120 80 0 / .14)); }
+    .env-seal {
+      position: absolute; left: 50%; top: 60%; z-index: 5; width: 3.8rem; aspect-ratio: 1; border-radius: 50%;
+      translate: -50% -50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 35% 30%, #6c45b5, var(--violet) 60%, #321a63);
+      box-shadow: 0 3px 5px rgb(0 0 0 / .35), inset 0 0 0 5px rgb(255 255 255 / .12);
+      transition: transform .5s var(--ease-out), opacity .4s;
+      animation: pulse 2.4s 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { transform: scale(1.07); } }
+    .env-seal svg { width: 50%; fill: var(--rose); }
+    .env-address { position: absolute; z-index: 3; left: 8%; bottom: 10%; text-align: left; width: 46%; }
+    .env-address .hand { font-size: clamp(1.2rem, 4.5vw, 1.6rem); }
+    .env-postmark {
+      position: absolute; z-index: 3; right: 7%; bottom: 9%; width: 25%; aspect-ratio: 1;
+      display: grid; place-items: center; align-content: center; border-radius: 50%;
+      border: 2.5px solid var(--violet); color: var(--violet); rotate: -12deg; opacity: .8;
+      font-family: var(--print); font-weight: 800; text-transform: uppercase; font-size: clamp(.55rem, 2vw, .75rem); letter-spacing: .1em; line-height: 1.25;
+    }
+    .env-postmark span { font-variant-numeric: tabular-nums; }
+    .opening .envelope, .opening .env-seal, .opening .env-btn { animation: none; }
+    .opening .env-seal { transform: scale(1.5) rotate(40deg); opacity: 0; }
+    .opening .env-flap { transform: rotateX(180deg); transition-delay: .2s; }
+    .flap-back .env-flap { z-index: 1; }
+    .letter-out .env-letter { transform: translateY(-58%) rotate(-2deg); }
+    .leaving #enveloppe { animation: leave .55s var(--ease-in, ease-in) forwards; }
+    @keyframes leave { to { opacity: 0; transform: scale(1.08); filter: blur(4px); } }
+    .opening .env-hint, .opening .env-title { animation: none; opacity: 0; transition: opacity .4s; }
+
+    /* Cœurs de papier après le « Oui » */
+    .flutter { position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
+    .flutter svg { position: absolute; bottom: -3rem; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .25)); }
+
     @media (max-width: 420px) {
       :root { --stub: 3.5rem; }
       .hero .ticket, #final .ticket { --stub: 3.9rem; }
@@ -290,22 +387,44 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reason.arrive, .done .granted, .done #yay { animation: none; }
+      .reason.arrive, .reason.arrive *, .done .granted, .done #yay, .opened .carnet, .opened .hero .face > *,
+      #final.show .ticket, #raisons.show *, .souches li.lue, .env-btn, .envelope, .env-seal, .env-title, .env-hint { animation: none !important; }
+      .tilt { transition: none; }
       .done .granted { opacity: .85; }
-      .scribble path { animation: none; stroke-dashoffset: 0; }
+      .opened .scribble path { animation: none; stroke-dashoffset: 0; }
       .btn, .btn .arrow, #yes, #no, .souches li::before { transition: none; }
     }
   </style>
 </head>
 <body>
+  <script>document.documentElement.classList.add("sealed");</script>
+  <section id="enveloppe" aria-label="Une lettre pour toi">
+    <p class="env-title">Tu as reçu une lettre</p>
+    <button class="env-btn" id="open-letter" aria-label="Ouvrir la lettre">
+      <div class="envelope">
+        <div class="env-back"></div>
+        <div class="env-letter" aria-hidden="true">
+          <span class="el-stub"><b>N° 000</b></span>
+          <span class="el-face"><span class="printed">Carnet d'excuses</span><span class="hand">10 raisons de me pardonner</span></span>
+        </div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.4-4.6-9.5-9.1C1 8.6 3.1 5 6.6 5c2.1 0 3.6 1.2 5.4 3.2C13.8 6.2 15.3 5 17.4 5c3.5 0 5.6 3.6 4.1 6.9C19.4 16.4 12 21 12 21z"/></svg></div>
+        <p class="env-address field printed" aria-hidden="true">Pour <span class="hand" id="env-pour">toi</span></p>
+        <div class="env-postmark" aria-hidden="true">10 raisons<span id="env-date"></span></div>
+      </div>
+    </button>
+    <p class="env-hint">Touche l'enveloppe pour l'ouvrir</p>
+  </section>
+
   <main>
     <section class="hero" aria-labelledby="title">
       <div class="carnet">
-        <div class="ticket">
+        <div class="ticket tilt">
           <div class="paper" aria-hidden="true"><i></i></div>
           <div class="stub" aria-hidden="true"><span class="num">N° 000</span><small>Carnet d'excuses · 10 tickets</small></div>
           <div class="face">
-            <h1 id="title"><span id="hello"></span><span id="je">Je</span> suis <span class="scribble">vraiment<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 25 2, 45 9, 70 4 S 95 5, 98 3" /></svg></span> désolé(e)</h1>
+            <h1 id="title" tabindex="-1"><span id="hello"></span><span id="je">Je</span> suis <span class="scribble">vraiment<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 25 2, 45 9, 70 4 S 95 5, 98 3" /></svg></span> désolé(e)</h1>
             <p class="lead">J'ai commis une faute, et je le sais. Plutôt que de longs discours, je t'ai préparé 10 raisons de me pardonner. Prends le temps de les lire… une par une.</p>
             <div class="to-from" id="to-from" hidden>
               <p class="field printed" id="pour-field" hidden>Pour <span class="hand" id="pour"></span></p>
@@ -380,6 +499,7 @@
     const prenom = clean(params.get("prenom"));
     const de = clean(params.get("de"));
     if (prenom) {
+      $("env-pour").textContent = prenom;
       $("hello").textContent = prenom + ", ";
       $("je").textContent = "je";
       $("ask-name").textContent = " " + prenom + ",";
@@ -395,6 +515,43 @@
     }
     if (prenom || de) $("to-from").hidden = false;
 
+    // L'enveloppe qui s'ouvre
+    const root = document.documentElement;
+    const today = new Date().toLocaleDateString("fr-FR").replaceAll("/", ".");
+    $("env-date").textContent = today;
+    let opening = false;
+    function finishOpening() {
+      root.classList.remove("sealed", "opening", "flap-back", "letter-out", "leaving");
+      root.classList.add("opened");
+      scrollTo(0, 0);
+      $("title").focus({ preventScroll: true });
+    }
+    $("open-letter").onclick = () => {
+      if (opening) return;
+      opening = true;
+      if (reduceMotion) return finishOpening();
+      root.classList.add("opening");
+      setTimeout(() => root.classList.add("flap-back"), 700);
+      setTimeout(() => root.classList.add("letter-out"), 1050);
+      setTimeout(() => root.classList.add("leaving"), 2050);
+      setTimeout(finishOpening, 2600);
+    };
+
+    // Inclinaison des tickets sous la souris
+    if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.addEventListener("pointermove", (e) => {
+        const t = e.target.closest && e.target.closest(".tilt");
+        document.querySelectorAll(".tilt").forEach((el) => {
+          if (el !== t) { el.style.removeProperty("--tx"); el.style.removeProperty("--ty"); }
+        });
+        if (!t) return;
+        const r = t.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        t.style.setProperty("--ty", (x * 5).toFixed(2) + "deg");
+        t.style.setProperty("--tx", (-y * 5).toFixed(2) + "deg");
+      });
+    }
+
     // Tickets et souches
     const list = $("list");
     const souches = $("souches");
@@ -405,7 +562,7 @@
       souches.appendChild(li);
 
       const el = document.createElement("article");
-      el.className = "ticket reason hidden";
+      el.className = "ticket tilt reason hidden";
       el.style.setProperty("--r", (i % 2 ? 0.7 : -0.6) + "deg");
       el.innerHTML = `
         <div class="paper" aria-hidden="true"><i></i></div>
@@ -430,7 +587,10 @@
       if (shown >= cards.length) return;
       const card = cards[shown];
       card.classList.remove("hidden");
-      if (!reduceMotion) card.classList.add("arrive");
+      if (!reduceMotion) {
+        card.classList.add("arrive");
+        setTimeout(() => card.classList.remove("arrive"), 1600);
+      }
       stubs[shown].classList.add("lue");
       shown++;
       $("count").textContent = `${shown} raison${shown > 1 ? "s" : ""} sur 10`;
@@ -488,12 +648,38 @@
 
     // Oui : le tampon s'abat sur le ticket
     const ticket = $("final-ticket");
-    $("stamp-date").textContent = new Date().toLocaleDateString("fr-FR").replaceAll("/", ".");
+    $("stamp-date").textContent = today;
     yesBtn.onclick = () => {
       ticket.classList.add("done");
       $("yay-title").focus({ preventScroll: true });
-      if (!reduceMotion) setTimeout(punchConfetti, 380);
+      if (!reduceMotion) {
+        setTimeout(punchConfetti, 380);
+        setTimeout(punchConfetti, 650);
+        setTimeout(paperHearts, 800);
+      }
     };
+
+    // Cœurs de papier qui s'envolent
+    function paperHearts() {
+      const box = document.createElement("div");
+      box.className = "flutter";
+      box.setAttribute("aria-hidden", "true");
+      document.body.appendChild(box);
+      const fills = ["#ff9db5", "#ffd23f", "#e9809b", "#ffffff"];
+      for (let i = 0; i < 22; i++) {
+        const size = 18 + Math.random() * 26;
+        box.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="left:${Math.random() * 100}vw"><path fill="${fills[i % fills.length]}" d="M12 21s-7.4-4.6-9.5-9.1C1 8.6 3.1 5 6.6 5c2.1 0 3.6 1.2 5.4 3.2C13.8 6.2 15.3 5 17.4 5c3.5 0 5.6 3.6 4.1 6.9C19.4 16.4 12 21 12 21z"/></svg>`);
+        const h = box.lastElementChild;
+        const sway = (Math.random() * 2 - 1) * 80;
+        h.animate([
+          { transform: "translate(0, 0) rotate(0deg)", opacity: 0 },
+          { opacity: 1, offset: .1 },
+          { transform: `translate(${sway}px, -60vh) rotate(${sway / 3}deg)`, offset: .6 },
+          { transform: `translate(${-sway / 2}px, -115vh) rotate(${-sway / 4}deg)`, opacity: 0 }
+        ], { duration: 3800 + Math.random() * 2400, delay: Math.random() * 1400, easing: "ease-out", fill: "both" });
+      }
+      setTimeout(() => box.remove(), 8000);
+    }
 
     // Confettis : les trous du poinçon
     function punchConfetti() {
