@@ -633,7 +633,7 @@
     const params = new URLSearchParams(location.search);
     const clean = (v) => (v || "").trim().slice(0, 30);
     const prenom = clean(params.get("prenom")) || "Zoé";
-    const de = clean(params.get("de"));
+    const de = clean(params.get("de")) || "Cristiano";
     if (prenom) {
       $("env-pour").textContent = prenom;
       $("hello").textContent = prenom + ", ";

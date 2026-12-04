@@ -19,7 +19,7 @@ https://godshadoxv1.github.io/excuse/?prenom=Léa&de=Max
 | Paramètre | Effet |
 |-----------|-------|
 | `prenom`  | Le prénom de la personne : il s'écrit sur l'enveloppe (« Pour Léa »), dans le titre et dans la question finale. Sans ce paramètre, le site affiche **Zoé**. |
-| `de`      | Ton prénom : il apparaît comme signature sur le carnet et sous la question finale. |
+| `de`      | Ton prénom : il apparaît comme signature sur le carnet et sous la question finale. Sans ce paramètre, le site signe **Cristiano**. |
 
 Tu peux utiliser un seul des deux, ou aucun. Remplace Léa et Max par les vrais prénoms, puis envoie le lien par SMS, WhatsApp, Instagram…
 
