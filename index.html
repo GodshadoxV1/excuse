@@ -488,16 +488,10 @@
       .souches li { font-size: .8rem; }
           }
 
+    /* Les animations font partie du message : elles jouent toujours.
+       Seules les petites animations en boucle (enveloppe qui flotte, cachet qui pulse) s’arrêtent si l’appareil demande moins de mouvement. */
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reason.arrive, .reason.arrive *, .done .granted, .done #yay, .opened .carnet, .opened .hero .face > *, .opened .lead .w,
-      #final.show .ticket, #raisons.show *, .souches li.lue, .env-btn, .envelope, .env-seal, .env-title, .env-hint, .stamp.lu.inked { animation: none !important; }
-      .stamp.lu.inked { opacity: .8; }
-      .back { transition: none; }
-      .tilt { transition: none; }
-      .done .granted { opacity: .85; }
-      .opened .scribble path { animation: none; stroke-dashoffset: 0; }
-      .btn, #yes, #no, .souches li::before { transition: none; }
+      .envelope, .env-seal { animation: none !important; }
     }
   </style>
 </head>
@@ -623,7 +617,7 @@
       { title: "Parce que tu comptes énormément pour moi", text: "Tout simplement. Tu es important(e), et je ne veux pas te perdre pour une bêtise." }
     ];
     const $ = (id) => document.getElementById(id);
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = false; // les animations jouent même si Windows / le téléphone demande de les réduire
     const pad = (n) => String(n).padStart(3, "0");
 
     // Personnalisation via l’URL : ?prenom=Léa&de=Max
@@ -653,7 +647,7 @@
     const today = new Date().toLocaleDateString("fr-FR").replaceAll("/", ".");
     $("env-date").textContent = today;
     const SPRING = "linear(0, 0.021, 0.077, 0.157, 0.252, 0.355, 0.461, 0.563, 0.659, 0.746, 0.824, 0.890, 0.945, 0.990, 1.024, 1.049, 1.067, 1.078, 1.083, 1.083, 1.080, 1.075, 1.068, 1.059, 1.051, 1.042, 1.033, 1.026, 1.019, 1.013, 1.007, 1.003, 1, 0.997, 0.995, 0.994, 0.993, 0.993, 0.993, 0.993, 1)";
-    let opening = false, opened = false;
+    let opening = false, opened = false, openedAt = 0;
     const timers = [], anims = [];
     const later = (ms, fn) => timers.push(setTimeout(fn, ms));
     const rand = (a, b) => a + Math.random() * (b - a);
@@ -758,8 +752,13 @@
     // Toucher n’importe où sur l’écran de l’enveloppe l’ouvre (un second toucher passe l’animation)
     $("enveloppe").addEventListener("click", (e) => { if (!e.target.closest("#open-letter")) $("open-letter").click(); });
     $("open-letter").onclick = () => {
-      if (opening) return skipOpening();
+      if (opening) {
+        // On ignore les clics trop rapprochés (double-clic) : on ne passe l’animation qu’après 1,5 s
+        if (performance.now() - openedAt > 1500) skipOpening();
+        return;
+      }
       opening = true;
+      openedAt = performance.now();
       if (reduceMotion) return finishOpening(false);
       root.classList.add("opening");
       later(700, () => root.classList.add("flap-back"));
