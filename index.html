@@ -216,6 +216,7 @@
     /* ───────── Les raisons ───────── */
     #raisons { display: none; padding-top: 3rem; }
     #raisons.show { display: block; }
+    .tap-anywhere, .tap-anywhere * { cursor: pointer; }
     .section-head { color: var(--on-board); margin-bottom: 1.4rem; }
     h2.section-title {
       font-family: var(--print); font-weight: 800; text-transform: uppercase;
@@ -323,7 +324,7 @@
 
     /* ───────── L’enveloppe ───────── */
     #enveloppe { display: none; }
-    .sealed #enveloppe { display: grid; min-height: 100svh; place-items: center; align-content: center; gap: 1.8rem; padding: 2rem 1rem; text-align: center; }
+    .sealed #enveloppe { cursor: pointer; display: grid; min-height: 100svh; place-items: center; align-content: center; gap: 1.8rem; padding: 2rem 1rem; text-align: center; }
     .sealed main { visibility: hidden; position: absolute; top: 0; left: 0; right: 0; }
     .sealed footer { display: none; }
     .env-title { font-family: var(--print); font-weight: 800; text-transform: uppercase; color: var(--on-board);
@@ -394,16 +395,18 @@
 
     /* Les tickets qui jaillissent de l’enveloppe */
     .mini {
-      position: absolute; left: 50%; top: 52%; width: 24%; aspect-ratio: 2.1; z-index: 2;
-      translate: -50% -50%; display: grid; place-items: center; pointer-events: none;
-      background: var(--rose); border-radius: 3px;
-      font-family: var(--print); font-weight: 800; font-size: clamp(.75rem, 2.6vw, .95rem); color: var(--rouge);
+      position: absolute; left: 50%; top: 52%; width: 8.6%; aspect-ratio: .56; z-index: 2;
+      translate: -50% -50%; display: grid; place-items: center; line-height: 1; pointer-events: none;
+      background: var(--rose); border-radius: 3px; white-space: nowrap;
+      font-family: var(--print); font-weight: 800; font-size: clamp(.9rem, 3.4vw, 1.3rem); color: var(--rouge);
+      box-shadow: 0 4px 8px color-mix(in srgb, var(--shadow) 30%, transparent);
       -webkit-mask:
-        radial-gradient(circle 5px at 0 50%, var(--mask-off) 96%, var(--mask-on)) left / 51% 100% no-repeat,
-        radial-gradient(circle 5px at 100% 50%, var(--mask-off) 96%, var(--mask-on)) right / 51% 100% no-repeat;
+        radial-gradient(circle 5px at 50% 0, var(--mask-off) 96%, var(--mask-on)) top / 100% 51% no-repeat,
+        radial-gradient(circle 5px at 50% 100%, var(--mask-off) 96%, var(--mask-on)) bottom / 100% 51% no-repeat;
               mask:
-        radial-gradient(circle 5px at 0 50%, var(--mask-off) 96%, var(--mask-on)) left / 51% 100% no-repeat,
-        radial-gradient(circle 5px at 100% 50%, var(--mask-off) 96%, var(--mask-on)) right / 51% 100% no-repeat;
+        radial-gradient(circle 5px at 50% 0, var(--mask-off) 96%, var(--mask-on)) top / 100% 51% no-repeat,
+        radial-gradient(circle 5px at 50% 100%, var(--mask-off) 96%, var(--mask-on)) bottom / 100% 51% no-repeat;
+      background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 35%, transparent) 1px, transparent 1.5px) center 72% / 6px 100% repeat-x;
       will-change: transform;
     }
     .mini.jaune { background: var(--jaune); }
@@ -455,7 +458,7 @@
     .flight { position: fixed; z-index: 45; pointer-events: none; margin: 0; will-change: transform; }
 
     /* ───────── La lecture d’un ticket ───────── */
-    .reader { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; align-content: center; gap: 1.6rem; padding: 1rem;
+    .reader { cursor: pointer; position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; align-content: center; gap: 1.6rem; padding: 1rem;
       background: color-mix(in srgb, var(--board-deep) 84%, transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
     .reader[hidden] { display: none; }
     .reader-stage { width: min(94vw, 36rem); perspective: 1200px; }
@@ -516,7 +519,7 @@
         <div class="env-postmark" aria-hidden="true">10 raisons<span id="env-date"></span></div>
       </div>
     </button>
-    <p class="env-hint">Touche l’enveloppe pour l’ouvrir</p>
+    <p class="env-hint">Touche n’importe où pour l’ouvrir</p>
   </section>
 
   <main>
@@ -548,12 +551,13 @@
       <ol class="souches" id="souches" aria-hidden="true"></ol>
       <div class="table" id="table">
         <button class="deck" id="deck" aria-label="Prendre le ticket n° 1"></button>
-        <p class="deck-hint" id="deck-hint">Touche la pile pour prendre le <b>ticket n° 1</b></p>
+        <p class="deck-hint" id="deck-hint">Touche n’importe où pour prendre le <b>ticket n° 1</b></p>
       </div>
       <p class="sr-only" id="count" aria-live="polite"></p>
       <div id="list"></div>
       <div class="next-wrap" id="next-wrap" hidden>
         <button class="btn" id="next">Une dernière question…</button>
+        <p class="deck-hint" style="margin-top:1rem">Touche n’importe où pour continuer</p>
       </div>
     </section>
 
@@ -584,6 +588,7 @@
     <div class="reader-actions">
       <button class="btn" id="stamp-btn">Tamponner « Lu »</button>
     </div>
+    <p class="deck-hint" id="reader-hint">Touche n’importe où pour tamponner et passer au suivant</p>
   </div>
 
   <div class="stamp-tool" id="stamp-tool" aria-hidden="true" hidden>
@@ -691,21 +696,21 @@
       for (let i = 0; i < 10; i++) {
         const m = document.createElement("div");
         m.className = "mini" + (i % 4 === 3 ? " jaune" : "");
-        m.textContent = "N° " + pad(i + 1);
+        m.textContent = String(i + 1);
         m.setAttribute("aria-hidden", "true");
         env.insertBefore(m, letter);
         const side = (i - 4.5) / 4.5;
-        const x = side * W * .46;
-        const y = -H * (.62 + .3 * (1 - side * side));
-        const r = side * 30;
-        const delay = i * 110;
+        const x = side * W * .47;
+        const y = -H * (.62 + .42 * (1 - side * side));
+        const r = side * 26;
+        const delay = i * 170;
         m._fan = { x, y, r };
         // le ticket glisse d’abord tout droit hors de l’enveloppe, puis rejoint sa place dans l’éventail
         anims.push(m.animate([
           { transform: "translate(0, 0) rotate(0deg) scale(.85)", opacity: 0 },
-          { transform: `translate(0, ${-H * .45}px) rotate(0deg) scale(.95)`, opacity: 1, offset: .35, easing: "cubic-bezier(.2, .8, .3, 1)" },
+          { transform: `translate(0, ${-H * .75}px) rotate(0deg) scale(1.15)`, opacity: 1, offset: .4, easing: "cubic-bezier(.2, .8, .3, 1)" },
           { transform: `translate(${x}px, ${y}px) rotate(${r}deg) scale(1)`, opacity: 1 }
-        ], { duration: 820, delay, easing: SPRING, fill: "both" }));
+        ], { duration: 950, delay, easing: SPRING, fill: "both" }));
         later(delay + 200, () => m.classList.add("out"));
         minis.push(m);
       }
@@ -717,7 +722,7 @@
         const { x, y, r } = m._fan;
         anims.push(m.animate([
           { transform: `translate(${x}px, ${y}px) rotate(${r}deg) scale(1)`, opacity: 1 },
-          { transform: `translate(0, ${-H * .5}px) rotate(0deg) scale(.7)`, opacity: 0 }
+          { transform: `translate(0, ${-H * .5}px) rotate(0deg) scale(.8)`, opacity: 0 }
         ], { duration: 520, delay: Math.abs(i - 4.5) * 35, easing: "cubic-bezier(.6, 0, .3, 1)", fill: "forwards" }));
       });
     }
@@ -750,6 +755,8 @@
       };
     }
 
+    // Toucher n’importe où sur l’écran de l’enveloppe l’ouvre (un second toucher passe l’animation)
+    $("enveloppe").addEventListener("click", (e) => { if (!e.target.closest("#open-letter")) $("open-letter").click(); });
     $("open-letter").onclick = () => {
       if (opening) return skipOpening();
       opening = true;
@@ -757,9 +764,9 @@
       root.classList.add("opening");
       later(700, () => root.classList.add("flap-back"));
       later(850, burst);
-      later(3000, gather);
-      later(3150, () => root.classList.add("letter-out"));
-      later(3900, fly);
+      later(4100, gather);
+      later(4250, () => root.classList.add("letter-out"));
+      later(5000, fly);
     };
 
     // Inclinaison des tickets sous la souris
@@ -816,7 +823,7 @@
     const stampBtn = $("stamp-btn");
     const tool = $("stamp-tool");
     const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.4-4.6-9.5-9.1C1 8.6 3.1 5 6.6 5c2.1 0 3.6 1.2 5.4 3.2C13.8 6.2 15.3 5 17.4 5c3.5 0 5.6 3.6 4.1 6.9C19.4 16.4 12 21 12 21z"/></svg>';
-    let shown = 0, busy = false, current = null, wantNext = false;
+    let shown = 0, busy = false, current = null;
 
     // La pile : 10 dos de tickets, le n° 1 sur le dessus
     for (let i = 9; i >= 0; i--) {
@@ -851,7 +858,7 @@
         return;
       }
       deck.setAttribute("aria-label", `Prendre le ticket n° ${shown + 1}`);
-      $("deck-hint").innerHTML = `Touche la pile pour prendre le <b>ticket n° ${shown + 1}</b> · encore ${left}`;
+      $("deck-hint").innerHTML = `Touche n’importe où pour prendre le <b>ticket n° ${shown + 1}</b> · encore ${left}`;
     }
 
     // Une copie qui vole d’un endroit à un autre (méthode FLIP)
@@ -869,9 +876,9 @@
 
     // Prendre le ticket du dessus et le retourner pour le lire
     async function takeTicket() {
-      if (shown >= cards.length) return;
-      if (busy) { wantNext = !current; return; }
+      if (shown >= cards.length || busy) return;
       busy = true;
+      const wasOpen = !reader.hidden;
       const card = cards[shown];
       current = card;
       const top = deck.lastElementChild;
@@ -882,7 +889,7 @@
       document.body.style.overflow = "hidden";
       if (!reduceMotion) {
         card.style.visibility = "hidden";
-        reader.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: "ease-out" });
+        if (!wasOpen) reader.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: "ease-out" });
         const to = card.getBoundingClientRect();
         top.style.visibility = "hidden";
         // 1. Le dos du ticket se soulève de la pile et vole jusqu’au centre, en se retournant
@@ -965,48 +972,66 @@
           inkSplash(card, m.left - b.left + m.width / 2, m.top - b.top + m.height / 2);
         }
       });
-      if (!reduceMotion) await new Promise((res) => setTimeout(res, 250));
+      if (!reduceMotion) await new Promise((res) => setTimeout(res, 200));
       const from = card.getBoundingClientRect();
       list.appendChild(card);
-      reader.hidden = true;
-      document.body.style.overflow = "";
-      stampBtn.disabled = false;
       current = null;
       shown++;
+      const more = shown < cards.length;
+      if (!more) { reader.hidden = true; document.body.style.overflow = ""; }
+      stampBtn.disabled = false;
       $("count").textContent = `${shown} ticket${shown > 1 ? "s" : ""} lu${shown > 1 ? "s" : ""} sur 10`;
+      let flight = Promise.resolve();
       if (!reduceMotion) {
         const to = card.getBoundingClientRect();
         card.style.visibility = "hidden";
-        // Le ticket file se ranger dans la liste, sous la pile
-        await flyClone(card, from, to, (dx, dy, sx, sy) => [
+        // Le ticket lu file vers le bas se ranger dans la liste
+        flight = flyClone(card, from, to, (dx, dy, sx, sy) => [
           { transform: "translate(0, 0) rotate(-1deg)", opacity: 1 },
-          { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy}) rotate(0deg)`, opacity: to.top > innerHeight ? .2 : 1 }
-        ], { duration: 650, easing: "cubic-bezier(.65, 0, .25, 1)" });
-        card.style.visibility = "";
+          { transform: `translate(${dx * .3}px, ${Math.min(dy, innerHeight) * .5}px) scale(${(1 + sx) / 2}) rotate(6deg)`, opacity: 1, offset: .5 },
+          { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy}) rotate(0deg)`, opacity: to.top > innerHeight ? 0 : 1 }
+        ], { duration: 700, easing: "cubic-bezier(.55, 0, .35, 1)" }).then(() => { card.style.visibility = ""; });
       }
       busy = false;
       updateDeck();
-      if (shown < cards.length) deck.focus({ preventScroll: true });
-      if (wantNext) { wantNext = false; takeTicket(); }
+      if (more) {
+        // Le ticket suivant sort de la pile pendant que le précédent part se ranger
+        if (!reduceMotion) await new Promise((res) => setTimeout(res, 180));
+        takeTicket();
+      } else {
+        await flight;
+      }
     }
 
-    deck.onclick = takeTicket;
-    stampBtn.onclick = stampAndStore;
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !reader.hidden) { e.preventDefault(); stampAndStore(); }
-    });
-
-    $("start").onclick = () => {
-      $("raisons").classList.add("show");
-      deal();
-      requestAnimationFrame(() => $("raisons").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }));
-      setTimeout(() => deck.focus({ preventScroll: true }), reduceMotion ? 0 : 600);
-    };
-    nextBtn.onclick = () => {
+    function goFinal() {
       $("next-wrap").style.display = "none";
       $("final").classList.add("show");
       $("final").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
       $("yes").focus({ preventScroll: true });
+      root.classList.remove("tap-anywhere");
+    }
+    // Un seul geste pour tout : toucher n’importe où fait avancer
+    function step() {
+      if (busy) return;
+      if (current) stampAndStore();
+      else if (shown < cards.length) takeTicket();
+      else goFinal();
+    }
+    document.addEventListener("click", (e) => {
+      if (!$("raisons").classList.contains("show") || $("final").classList.contains("show")) return;
+      if (e.target.closest("#start, #yes, #no, a")) return;
+      step();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !reader.hidden) { e.preventDefault(); step(); }
+    });
+
+    $("start").onclick = () => {
+      $("raisons").classList.add("show");
+      root.classList.add("tap-anywhere");
+      deal();
+      requestAnimationFrame(() => $("raisons").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }));
+      setTimeout(() => deck.focus({ preventScroll: true }), reduceMotion ? 0 : 600);
     };
 
     // Le bouton « Non » s’enfuit
