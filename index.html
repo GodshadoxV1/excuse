@@ -55,7 +55,7 @@
       --print: "Big Shoulders Display", "Arial Narrow", sans-serif;
       --hand: "Kalam", "Segoe Print", cursive;
       --ease-out: cubic-bezier(.16, 1, .3, 1);
-      --spring: linear(0, 0.021, 0.077, 0.157, 0.252, 0.355, 0.461, 0.563, 0.659, 0.746, 0.824, 0.890, 0.945, 0.990, 1.024, 1.049, 1.067, 1.078, 1.083, 1.083, 1.080, 1.075, 1.068, 1.059, 1.051, 1.042, 1.033, 1.026, 1.019, 1.013, 1.007, 1.003, 1, 0.997, 0.995, 0.994, 0.993, 0.993, 0.993, 0.993, 1);
+      --spring: cubic-bezier(.34, 1.56, .64, 1); /* secours pour les anciens Safari */
       --board-hi: #27504a;
       --rose-deep: #d76a87;
       --stub-empty: #3a5b55;
@@ -70,7 +70,12 @@
       --mask-on: #000;
       --mask-off: #0000;
     }
+    @supports (transition-timing-function: linear(0, 1)) {
+      :root { --spring: linear(0, 0.021, 0.077, 0.157, 0.252, 0.355, 0.461, 0.563, 0.659, 0.746, 0.824, 0.890, 0.945, 0.990, 1.024, 1.049, 1.067, 1.078, 1.083, 1.083, 1.080, 1.075, 1.068, 1.059, 1.051, 1.042, 1.033, 1.026, 1.019, 1.013, 1.007, 1.003, 1, 0.997, 0.995, 0.994, 0.993, 0.993, 0.993, 0.993, 1); }
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+    .sealed, .tap-anywhere { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     html { overflow-x: clip; scroll-behavior: smooth; scrollbar-color: var(--rose-edge) var(--board-deep); }
     ::selection { background: var(--jaune); color: var(--ink); }
     body {
@@ -147,7 +152,7 @@
     .meta .printed { font-size: .8rem; }
 
     /* ───────── Couverture du carnet ───────── */
-    .hero { min-height: 100svh; display: grid; place-items: center; padding: 3rem 0; }
+    .hero { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 3rem 0; }
     .carnet { position: relative; width: 100%; }
     /* l’épaisseur du carnet : les tickets en dessous */
     .carnet::before, .carnet::after {
@@ -324,13 +329,13 @@
 
     /* ───────── L’enveloppe ───────── */
     #enveloppe { display: none; }
-    .sealed #enveloppe { cursor: pointer; display: grid; min-height: 100svh; place-items: center; align-content: center; gap: 1.8rem; padding: 2rem 1rem; text-align: center; }
+    .sealed #enveloppe { cursor: pointer; display: grid; min-height: 100vh; min-height: 100svh; place-items: center; align-content: center; gap: 1.8rem; padding: 2rem 1rem; text-align: center; }
     .sealed main { visibility: hidden; position: absolute; top: 0; left: 0; right: 0; }
     .sealed footer { display: none; }
     .env-title { font-family: var(--print); font-weight: 800; text-transform: uppercase; color: var(--on-board);
       font-size: clamp(2rem, 8vw, 3rem); line-height: 1; animation: rise .8s var(--ease-out) both; }
     .env-hint { color: var(--on-board-soft); font-size: 1.15rem; animation: rise .8s .5s var(--ease-out) both; }
-    .env-btn { all: unset; cursor: pointer; display: block; width: min(88vw, 30rem, calc((100svh - 10rem) * 1.55)); -webkit-tap-highlight-color: transparent; animation: arrive 1s .15s var(--ease-out) both; }
+    .env-btn { all: unset; cursor: pointer; display: block; width: min(88vw, 30rem, calc((100vh - 10rem) * 1.55)); width: min(88vw, 30rem, calc((100svh - 10rem) * 1.55)); -webkit-tap-highlight-color: transparent; animation: arrive 1s .15s var(--ease-out) both; }
     @keyframes arrive { from { opacity: 0; transform: translateY(-40vh) rotate(-14deg); } 70% { transform: translateY(.6rem) rotate(2deg); } }
     .env-btn:focus-visible { outline: 3px solid var(--jaune); outline-offset: 12px; border-radius: 8px; }
     .envelope { position: relative; aspect-ratio: 1.55; perspective: 1400px;
@@ -459,7 +464,11 @@
 
     /* ───────── La lecture d’un ticket ───────── */
     .reader { cursor: pointer; position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; align-content: center; gap: 1.6rem; padding: 1rem;
-      background: color-mix(in srgb, var(--board-deep) 84%, transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+      background: rgba(20, 43, 39, .86); background: color-mix(in srgb, var(--board-deep) 84%, transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    @media (pointer: coarse), (max-width: 700px) { .reader { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(20, 43, 39, .9); } }
+    /* Les copies qui volent : sans ombre floue, beaucoup plus légères à animer sur téléphone */
+    .flight .paper { filter: none; }
+    .flight { box-shadow: none; }
     .reader[hidden] { display: none; }
     .reader-stage { width: min(94vw, 36rem); perspective: 1200px; }
     .reader .reason { --r: -1deg; }
@@ -523,7 +532,7 @@
           <div class="paper" aria-hidden="true"><i></i></div>
           <div class="stub" aria-hidden="true"><span class="num">N° 000</span><small>Carnet d’excuses</small></div>
           <div class="face">
-            <h1 id="title" tabindex="-1"><span id="hello"></span><span id="je">Je</span> suis <span class="scribble">vraiment<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 25 2, 45 9, 70 4 S 95 5, 98 3" /></svg></span> désolé(e)</h1>
+            <h1 id="title" tabindex="-1"><span id="hello"></span><span id="je">Je</span> suis <span class="scribble">vraiment<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 25 2, 45 9, 70 4 S 95 5, 98 3" /></svg></span> désolé</h1>
             <p class="lead">J’ai commis une faute, et je le sais. Plutôt que de longs discours, je t’ai préparé 10 raisons de me pardonner. Prends le temps de les lire… une par une.</p>
             <div class="to-from" id="to-from" hidden>
               <p class="field printed" id="pour-field" hidden>Pour <span class="hand" id="pour"></span></p>
@@ -610,7 +619,7 @@
       { title: "J’ai appris la leçon", text: "Cette erreur m’a fait réfléchir. Je comprends maintenant ce qui n’allait pas et pourquoi." },
       { title: "Notre lien vaut plus qu’une erreur", text: "Ce qu’on partage est bien plus fort et plus précieux qu’un faux pas." },
       { title: "Je vais changer", text: "Je ne me contente pas de mots : je vais agir différemment, et tu le verras." },
-      { title: "Je suis prêt(e) à t’écouter", text: "Si tu as besoin de parler, de vider ton sac ou de me dire ce que tu ressens, je suis là, sans me défendre." },
+      { title: "Je suis prêt à t’écouter", text: "Si tu as besoin de parler, de vider ton sac ou de me dire ce que tu ressens, je suis là, sans me défendre." },
       { title: "Je vais me rattraper", text: "Je compte bien te prouver, par des gestes concrets, que tu as eu raison de me donner une seconde chance." },
       { title: "Tes sourires me manquent", text: "Sans toi, ou avec toi fâchée, rien n’a vraiment le même goût." },
       { title: "Le pardon fait du bien à tous les deux", text: "Garder de la rancœur, c’est lourd. Le pardon nous libère et nous permet d’avancer ensemble." },
@@ -646,10 +655,12 @@
     const root = document.documentElement;
     const today = new Date().toLocaleDateString("fr-FR").replaceAll("/", ".");
     $("env-date").textContent = today;
-    const SPRING = "linear(0, 0.021, 0.077, 0.157, 0.252, 0.355, 0.461, 0.563, 0.659, 0.746, 0.824, 0.890, 0.945, 0.990, 1.024, 1.049, 1.067, 1.078, 1.083, 1.083, 1.080, 1.075, 1.068, 1.059, 1.051, 1.042, 1.033, 1.026, 1.019, 1.013, 1.007, 1.003, 1, 0.997, 0.995, 0.994, 0.993, 0.993, 0.993, 0.993, 1)";
+    const SPRING = (window.CSS && CSS.supports("transition-timing-function", "linear(0, 1)"))
+      ? "linear(0, 0.021, 0.077, 0.157, 0.252, 0.355, 0.461, 0.563, 0.659, 0.746, 0.824, 0.890, 0.945, 0.990, 1.024, 1.049, 1.067, 1.078, 1.083, 1.083, 1.080, 1.075, 1.068, 1.059, 1.051, 1.042, 1.033, 1.026, 1.019, 1.013, 1.007, 1.003, 1, 0.997, 0.995, 0.994, 0.993, 0.993, 0.993, 0.993, 1)"
+      : "cubic-bezier(.34, 1.56, .64, 1)"; // les anciens Safari ne connaissent pas linear()
     let opening = false, opened = false, openedAt = 0;
     const timers = [], anims = [];
-    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const later = (ms, fn) => timers.push(setTimeout(() => { try { fn(); } catch (err) { console.warn(err); skipOpening(); } }, ms));
     const rand = (a, b) => a + Math.random() * (b - a);
 
     // Les mots de l’accueil apparaissent un par un
@@ -745,6 +756,7 @@
       anims.push(a);
       a.onfinish = () => {
         finishOpening(true);
+        minis.forEach((m) => m.remove()); minis.length = 0;
         f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: "ease-out", fill: "forwards" }).onfinish = () => f.remove();
       };
     }
@@ -996,7 +1008,7 @@
       if (more) {
         // Le ticket suivant sort de la pile pendant que le précédent part se ranger
         if (!reduceMotion) await new Promise((res) => setTimeout(res, 180));
-        takeTicket();
+        run(takeTicket);
       } else {
         await flight;
       }
@@ -1009,11 +1021,22 @@
       $("yes").focus({ preventScroll: true });
       root.classList.remove("tap-anywhere");
     }
+    // Filet de sécurité : si une animation échoue sur un vieux téléphone, on remet tout d’aplomb au lieu de bloquer
+    function recover(err) {
+      console.warn(err);
+      document.querySelectorAll(".flight").forEach((e) => e.remove());
+      cards.forEach((c) => { c.style.visibility = ""; });
+      tool.hidden = true; document.body.appendChild(tool);
+      if (current) { current.style.visibility = ""; }
+      busy = false;
+    }
+    const run = (fn) => Promise.resolve().then(fn).catch(recover);
+
     // Un seul geste pour tout : toucher n’importe où fait avancer
     function step() {
       if (busy) return;
-      if (current) stampAndStore();
-      else if (shown < cards.length) takeTicket();
+      if (current) run(stampAndStore);
+      else if (shown < cards.length) run(takeTicket);
       else goFinal();
     }
     document.addEventListener("click", (e) => {
@@ -1091,14 +1114,15 @@
       const colors = ["#ff9db5", "#ffd23f", "#a8001c", "#6c45b5", "#ffffff", "#5fd3b5", "#ff7a59"];
       const W = innerWidth, H = innerHeight;
       // deux canons sur les côtés, puis une pluie depuis le haut
-      for (let i = 0; i < 150; i++) {
+      const N = innerWidth < 700 ? 90 : 150; // moins de confettis sur téléphone, pour rester fluide
+      for (let i = 0; i < N; i++) {
         const p = document.createElement("i");
         const w = 6 + Math.random() * 7, h = Math.random() < .3 ? w : w * (1.6 + Math.random());
         p.style.cssText = `position:absolute;width:${w}px;height:${h}px;background:${colors[i % colors.length]};border-radius:${Math.random() < .25 ? "50%" : "2px"};left:0;top:0`;
         box.appendChild(p);
         const spin = (Math.random() * 2 - 1) * 900, flip = 360 + Math.random() * 1080;
         let frames, duration, delay;
-        if (i < 80) {
+        if (i < N * .53) {
           const left = i % 2 === 0;
           const x0 = left ? -20 : W + 20, y0 = H * .85;
           const vx = (left ? 1 : -1) * W * (.25 + Math.random() * .45), up = H * (.45 + Math.random() * .45);
