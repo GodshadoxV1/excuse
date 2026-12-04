@@ -3,186 +3,376 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pardonne-moi 🙏</title>
+  <title>Pardonne-moi</title>
   <meta name="description" content="J'ai fait une erreur. Voici 10 raisons de me pardonner 💌" />
-  <meta name="theme-color" content="#fde2e4" />
+  <meta name="theme-color" content="#1e3d37" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="J'ai quelque chose à te dire… 💌" />
   <meta property="og:description" content="10 raisons de me pardonner. Prends 2 minutes pour les lire 🥺" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
+  <link rel="preload" href="assets/fonts/kalam-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff9db5' d='M2 7h28v6a3 3 0 0 0 0 6v6H2v-6a3 3 0 0 0 0-6z'/%3E%3Cpath stroke='%23b0001e' stroke-width='1.6' stroke-dasharray='2 2' d='M11 8v16'/%3E%3C/svg%3E" />
   <style>
+    @font-face { font-family: "Big Shoulders Display"; font-weight: 100 900; font-display: swap;
+      src: url("assets/fonts/big-shoulders-display-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Big Shoulders Display"; font-weight: 100 900; font-display: swap;
+      src: url("assets/fonts/big-shoulders-display-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: "Kalam"; font-weight: 400; font-display: swap;
+      src: url("assets/fonts/kalam-400-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Kalam"; font-weight: 400; font-display: swap;
+      src: url("assets/fonts/kalam-400-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: "Kalam"; font-weight: 700; font-display: swap;
+      src: url("assets/fonts/kalam-700-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Kalam"; font-weight: 700; font-display: swap;
+      src: url("assets/fonts/kalam-700-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF; }
+
     :root {
-      --bg1: #fff1f2;
-      --bg2: #fde2e4;
-      --accent: #e11d48;
-      --accent-soft: #fb7185;
-      --text: #3f1d2b;
-      --muted: #7a5566;
-      --card: #ffffffd9;
+      --board: #1e3d37;          /* carton de couverture */
+      --board-deep: #142b27;
+      --rose: #ff9db5;           /* papier tombola */
+      --rose-edge: #e9809b;
+      --jaune: #ffd23f;          /* dernier ticket */
+      --jaune-edge: #e8b923;
+      --ink: #2b1216;            /* écriture */
+      --ink-soft: #5c2a33;
+      --rouge: #a8001c;          /* numéroteur */
+      --violet: #4b2a8c;         /* tampon */
+      --on-board: #ffd9e2;
+      --on-board-soft: #c9ddd6;
+      --stub: 4.25rem;
+      --notch: 11px;
+      --print: "Big Shoulders Display", "Arial Narrow", sans-serif;
+      --hand: "Kalam", "Segoe Print", cursive;
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scrollbar-color: var(--rose-edge) var(--board-deep); }
+    ::selection { background: var(--jaune); color: var(--ink); }
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-      color: var(--text);
-      background: linear-gradient(160deg, var(--bg1), var(--bg2));
+      font-family: var(--hand);
+      color: var(--ink);
+      background-color: var(--board);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .12' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+        radial-gradient(120% 80% at 50% 0%, #27504a 0%, var(--board) 55%, var(--board-deep) 100%);
+      background-attachment: fixed;
       min-height: 100vh;
       overflow-x: hidden;
-      line-height: 1.6;
+      line-height: 1.5;
+      caret-color: var(--rouge);
     }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    /* Cœurs flottants en arrière-plan */
-    .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .heart {
-      position: absolute; bottom: -40px; font-size: 20px; opacity: .35;
-      animation: float linear forwards;
+    main { max-width: 40rem; margin: 0 auto; padding: 0 1rem 4rem; }
+
+    /* ───────── Le ticket ───────── */
+    .ticket {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--stub) 1fr;
+      --paper: var(--rose);
+      --edge: var(--rose-edge);
     }
-    @keyframes float {
-      to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    .ticket.jaune { --paper: var(--jaune); --edge: var(--jaune-edge); }
+    .paper { position: absolute; inset: 0; filter: drop-shadow(0 .6rem .9rem rgb(0 0 0 / .32)) drop-shadow(0 1px 1px rgb(0 0 0 / .25)); pointer-events: none; }
+    .paper i {
+      position: absolute; inset: 0; border-radius: 5px;
+      background-color: var(--paper);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, rgb(255 255 255 / .18), transparent 40%, rgb(0 0 0 / .04));
+      -webkit-mask:
+        radial-gradient(circle var(--notch) at var(--stub) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+              mask:
+        radial-gradient(circle var(--notch) at var(--stub) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
     }
-
-    main { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
-
-    /* Intro */
-    .hero {
-      min-height: 100vh; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center; gap: 22px;
+    /* La perforation entre souche et ticket */
+    .paper i::after {
+      content: ""; position: absolute; top: calc(var(--notch) + 4px); bottom: calc(var(--notch) + 4px);
+      left: calc(var(--stub) - 1.5px); width: 3px;
+      background: radial-gradient(circle, rgb(43 18 22 / .5) 1.1px, transparent 1.6px) center top / 3px 7px repeat-y;
     }
-    .hero .emoji { font-size: 72px; animation: bob 2.4s ease-in-out infinite; }
-    @keyframes bob { 50% { transform: translateY(-10px); } }
-    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; letter-spacing: -.01em; }
-    h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.15; }
-    h1 span { color: var(--accent); }
-    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 520px; }
-
-    .btn {
-      border: none; cursor: pointer; font: inherit; font-weight: 600;
-      padding: 14px 30px; border-radius: 999px; font-size: 1.05rem;
-      background: var(--accent); color: #fff;
-      box-shadow: 0 8px 20px #e11d4840; transition: transform .2s, box-shadow .2s;
+    .stub {
+      position: relative;
+      display: flex; align-items: center; justify-content: center; gap: .6rem;
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      padding: 1.1rem 0;
+      font-family: var(--print); text-transform: uppercase;
     }
-    .btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 26px #e11d4855; }
-    .btn:focus-visible { outline: 3px solid #3f1d2b; outline-offset: 3px; }
-    .btn.secondary { background: #fff; color: var(--accent); box-shadow: 0 6px 16px #0000001a; }
-
-    /* Raisons */
-    #raisons { display: none; padding-top: 60px; }
-    #raisons.show { display: block; }
-    .section-title { text-align: center; font-size: 1.9rem; margin-bottom: 8px; }
-    .section-sub { text-align: center; color: var(--muted); margin-bottom: 30px; }
-
-    .progress { height: 8px; background: #fff; border-radius: 99px; overflow: hidden; margin-bottom: 30px; }
-    .progress div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-soft), var(--accent)); transition: width .5s ease; }
-
-    .reason {
-      display: flex; gap: 18px; align-items: flex-start;
-      background: var(--card); backdrop-filter: blur(6px);
-      border-radius: 20px; padding: 22px 24px; margin-bottom: 18px;
-      box-shadow: 0 10px 30px #e11d4814;
-      opacity: 0; transform: translateY(30px) scale(.97);
-      transition: opacity .6s ease, transform .6s ease;
-    }
-    .reason.visible { opacity: 1; transform: none; }
-    .reason.hidden { display: none; }
+    .stub small { font-size: .78rem; font-weight: 600; letter-spacing: .14em; color: var(--ink-soft); }
     .num {
-      flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
-      display: grid; place-items: center; font-weight: 700; font-size: 1.2rem;
-      background: linear-gradient(135deg, var(--accent-soft), var(--accent)); color: #fff;
+      font-family: var(--print); font-weight: 800; font-size: 1.35rem; letter-spacing: .06em;
+      color: var(--rouge); font-variant-numeric: tabular-nums;
     }
-    .reason h3 { font-size: 1.15rem; margin-bottom: 4px; }
-    .reason p { color: var(--muted); }
-    .reason .icon { margin-right: 6px; }
+    .face { position: relative; padding: 1.4rem 1.5rem 1.5rem 1.4rem; min-width: 0; }
 
-    .next-wrap { text-align: center; margin-top: 10px; }
+    .printed {
+      font-family: var(--print); font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; font-size: .95rem; color: var(--ink-soft);
+    }
+    .field {
+      display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .6rem;
+      padding-bottom: .25rem;
+      background: linear-gradient(var(--ink-soft), var(--ink-soft)) left bottom / 100% 1px no-repeat;
+    }
+    .field .hand { font-family: var(--hand); font-weight: 700; color: var(--ink); text-transform: none; letter-spacing: 0; }
 
-    /* Question finale */
-    #final { display: none; text-align: center; padding: 70px 0 20px; }
+    .meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: .9rem; }
+    .meta .printed { font-size: .8rem; }
+
+    /* ───────── Couverture du carnet ───────── */
+    .hero { min-height: 100svh; display: grid; place-items: center; padding: 3rem 0; }
+    .carnet { position: relative; width: 100%; }
+    /* l'épaisseur du carnet : les tickets en dessous */
+    .carnet::before, .carnet::after {
+      content: ""; position: absolute; left: 6px; right: -6px; top: 7px; bottom: -7px;
+      background: var(--rose-edge); border-radius: 5px; z-index: -1;
+      box-shadow: 0 .6rem 1rem rgb(0 0 0 / .3);
+    }
+    .carnet::after { left: 12px; right: -12px; top: 14px; bottom: -14px; z-index: -2; background: #d76a87; }
+    .hero .ticket { --stub: 4.75rem; }
+    .hero .face { padding: 2rem 1.6rem 1.8rem 1.6rem; }
+    .hero .stub { gap: 1rem; }
+    .hero .stub small { font-size: .85rem; }
+    h1 {
+      font-family: var(--hand); font-weight: 700;
+      font-size: clamp(2.3rem, 9vw, 3.7rem); line-height: 1.12; letter-spacing: -.01em;
+      text-wrap: balance; margin: .4rem 0 1.1rem;
+    }
+    .scribble { position: relative; white-space: nowrap; color: var(--rouge); }
+    .scribble svg { position: absolute; left: -2%; width: 104%; bottom: .16em; height: .16em; overflow: visible; }
+    .scribble path { fill: none; stroke: var(--rouge); stroke-width: 3; stroke-linecap: round;
+      stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw .9s .5s var(--ease-out) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .hero p.lead { font-size: 1.2rem; line-height: 1.5; color: var(--ink); max-width: 38ch; }
+    .to-from { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.4rem; }
+    .to-from .hand { font-size: 1.3rem; }
+    .stamp {
+      position: absolute; pointer-events: none;
+      font-family: var(--print); font-weight: 800; text-transform: uppercase; letter-spacing: .12em;
+      color: var(--violet); border: 3px solid currentColor; border-radius: 6px;
+      padding: .15rem .6rem; line-height: 1.2; text-align: center;
+      mix-blend-mode: multiply; opacity: .78;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence baseFrequency='.55' numOctaves='2' seed='3'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1 1 0 1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence baseFrequency='.55' numOctaves='2' seed='3'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1 1 0 1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+    }
+    .hero .stamp { top: 1rem; right: 1rem; transform: rotate(9deg); font-size: .85rem; }
+    .actions { margin-top: 1.8rem; }
+
+    /* ───────── Boutons : de petits tickets ───────── */
+    .btn {
+      --b: var(--jaune);
+      position: relative; border: 0; cursor: pointer;
+      font-family: var(--print); font-weight: 800; text-transform: uppercase;
+      font-size: 1.15rem; letter-spacing: .06em; color: var(--ink);
+      background: var(--b);
+      padding: .85rem 1.7rem; min-height: 3rem;
+      -webkit-mask:
+        radial-gradient(circle 8px at 0 50%, #0000 96%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 8px at 100% 50%, #0000 96%, #000) right / 51% 100% no-repeat;
+              mask:
+        radial-gradient(circle 8px at 0 50%, #0000 96%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 8px at 100% 50%, #0000 96%, #000) right / 51% 100% no-repeat;
+      background-image: linear-gradient(180deg, rgb(255 255 255 / .25), transparent 55%, rgb(0 0 0 / .08));
+      transition: transform .35s var(--ease-out), background-color .2s;
+      touch-action: manipulation;
+    }
+    .btn:hover { transform: translateY(-2px) rotate(-1deg); }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: -7px; }
+    .btn.ink { --b: var(--ink); color: var(--jaune); }
+    .btn.ink:focus-visible { outline-color: var(--jaune); }
+    .btn.rose { --b: var(--rose); }
+    .btn .arrow { display: inline-block; margin-left: .4rem; transition: transform .35s var(--ease-out); }
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    /* ───────── Les raisons ───────── */
+    #raisons { display: none; padding-top: 3rem; }
+    #raisons.show { display: block; }
+    .section-head { color: var(--on-board); margin-bottom: 1.4rem; }
+    h2.section-title {
+      font-family: var(--print); font-weight: 800; text-transform: uppercase;
+      font-size: clamp(2.1rem, 8vw, 3rem); line-height: .95; letter-spacing: .01em;
+    }
+    .section-sub { font-size: 1.1rem; color: var(--on-board-soft); margin-top: .5rem; }
+
+    /* Les souches qui restent dans le carnet : poinçonnées une fois lues */
+    .souches {
+      list-style: none; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px;
+      margin: 0 0 2rem; padding: .6rem; border-radius: 6px;
+      background: var(--board-deep); box-shadow: inset 0 2px 6px rgb(0 0 0 / .4);
+    }
+    .souches li {
+      position: relative; aspect-ratio: 1 / 1.55; border-radius: 3px;
+      background: #3a5b55; color: #8fb0a8;
+      display: grid; place-items: end center; padding-bottom: .25rem;
+      font-family: var(--print); font-weight: 800; font-size: .85rem; font-variant-numeric: tabular-nums;
+      transition: background-color .4s, color .4s;
+    }
+    .souches li::before { /* le trou du poinçon */
+      content: ""; position: absolute; top: 22%; left: 50%; width: 42%; aspect-ratio: 1; border-radius: 50%;
+      background: var(--board-deep); transform: translateX(-50%) scale(0);
+      box-shadow: inset 0 1px 2px rgb(0 0 0 / .6);
+      transition: transform .45s var(--ease-out);
+    }
+    .souches li.lue { background: var(--rose); color: var(--rouge); }
+    .souches li.lue::before { transform: translateX(-50%) scale(1); }
+
+    #list { display: grid; gap: 1.4rem; }
+    .reason { --r: 0deg; transform: rotate(var(--r)); }
+    .reason .face h3 { font-size: 1rem; margin-bottom: .55rem; }
+    .reason .field .hand { font-size: 1.45rem; line-height: 1.15; }
+    .reason .face p { font-size: 1.14rem; line-height: 1.5; color: var(--ink); max-width: 46ch; }
+    .reason.hidden { display: none; }
+    .reason.arrive { animation: tear .75s var(--ease-out) both; }
+    @keyframes tear {
+      from { opacity: 0; transform: translate(-.6rem, -1.6rem) rotate(-5deg); filter: blur(2px); }
+      60% { opacity: 1; filter: none; }
+      to { transform: rotate(var(--r)); }
+    }
+
+    .next-wrap { text-align: center; margin-top: 2rem; }
+
+    /* ───────── Dernier ticket ───────── */
+    #final { display: none; padding-top: 3.5rem; }
     #final.show { display: block; }
-    #final h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin-bottom: 12px; }
-    #final p { color: var(--muted); margin-bottom: 30px; }
-    .choices { position: relative; display: flex; justify-content: center; gap: 20px; min-height: 70px; }
-    #no { position: relative; z-index: 2; transition: transform .25s ease; touch-action: manipulation; }
-    #yes { transition: transform .25s ease; }
-
-    /* Message de réussite */
-    #yay {
-      position: fixed; inset: 0; z-index: 10; display: none;
-      align-items: center; justify-content: center; flex-direction: column; gap: 16px;
-      background: #fff1f2f2; text-align: center; padding: 20px;
+    #final .ticket { --stub: 4.75rem; }
+    #final .face { padding: 1.8rem 1.5rem 1.8rem 1.5rem; }
+    #final h2 {
+      font-family: var(--hand); font-weight: 700;
+      font-size: clamp(1.9rem, 7vw, 2.7rem); line-height: 1.08; margin: .9rem 0 .6rem; text-wrap: balance;
     }
-    #yay.show { display: flex; animation: fade .5s ease; }
-    @keyframes fade { from { opacity: 0; } }
-    #yay .big { font-size: 90px; animation: bob 1.6s ease-in-out infinite; }
-    #yay h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--accent); }
-    #yay p { color: var(--muted); max-width: 480px; font-size: 1.1rem; }
+    #final .field .hand { font-size: 1.5rem; }
+    #final p { font-size: 1.15rem; }
+    .signature { font-size: 1.35rem; font-weight: 700; margin-top: .3rem; }
+    .choices { position: relative; display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.6rem; min-height: 3.4rem; }
+    #yes { transition: transform .3s var(--ease-out); z-index: 1; }
+    #no { position: relative; z-index: 5; transition: transform .3s var(--ease-out); }
 
-    .name { color: var(--accent); }
-    .signature { font-family: "Fraunces", Georgia, serif; font-style: italic; color: var(--text); margin-top: 6px; }
-    footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 30px 0; position: relative; z-index: 1; }
+    .granted {
+      bottom: 1.4rem; right: 1rem; font-size: 1.5rem; padding: .3rem .9rem;
+      transform: rotate(-10deg); visibility: hidden; opacity: 0; mix-blend-mode: normal;
+    }
+    .granted span { display: block; font-size: .8rem; letter-spacing: .2em; font-variant-numeric: tabular-nums; }
+    .done .granted { visibility: visible; animation: slam .55s cubic-bezier(.2, 1.4, .4, 1) forwards; }
+    @keyframes slam {
+      from { opacity: 0; transform: rotate(-4deg) scale(2.4); }
+      to { opacity: .85; transform: rotate(-10deg) scale(1); }
+    }
+    #yay { display: none; margin-top: 1.5rem; }
+    .done #yay { display: block; animation: rise .7s .35s var(--ease-out) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(.8rem); } }
+    #yay h3 { font-family: var(--hand); font-weight: 700; font-size: 1.8rem; color: var(--rouge); line-height: 1.1; outline: none; }
+    #yay p { margin-top: .4rem; max-width: 34ch; }
+    .done .choices { display: none; }
+    #final .done .face { padding-bottom: 6.5rem; }
+    .confetti { position: absolute; width: 9px; height: 9px; border-radius: 50%; pointer-events: none; z-index: 6; }
+
+    footer { text-align: center; color: var(--on-board-soft); font-size: 1rem; padding: 2rem 1rem 2.5rem; }
+
+    @media (max-width: 420px) {
+      :root { --stub: 3.5rem; }
+      .hero .ticket, #final .ticket { --stub: 3.9rem; }
+      .face, .hero .face, #final .face { padding-left: 1.1rem; padding-right: 1.1rem; }
+      .num { font-size: 1.15rem; }
+      .souches { gap: 3px; padding: .45rem; }
+      .souches li { font-size: .72rem; }
+      .hero .stamp { top: .7rem; right: .6rem; font-size: .72rem; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .heart, .hero .emoji, #yay .big { animation: none; }
-      .reason { transition: none; }
+      html { scroll-behavior: auto; }
+      .reason.arrive, .done .granted, .done #yay { animation: none; }
+      .done .granted { opacity: .85; }
+      .scribble path { animation: none; stroke-dashoffset: 0; }
+      .btn, .btn .arrow, #yes, #no, .souches li::before { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div class="hearts" id="hearts" aria-hidden="true"></div>
-
   <main>
-    <section class="hero">
-      <div class="emoji" aria-hidden="true">🥺</div>
-      <h1><span id="hello" class="name"></span><span id="je">Je</span> suis <span class="name">vraiment désolé(e)</span></h1>
-      <p>J'ai commis une faute, et je le sais. Plutôt que de longs discours, je t'ai préparé 10 raisons de me pardonner. Prends le temps de les lire… une par une. 💕</p>
-      <button class="btn" id="start">Voir les 10 raisons</button>
-    </section>
-
-    <section id="raisons">
-      <h2 class="section-title">10 raisons de me pardonner</h2>
-      <p class="section-sub">Clique sur « Raison suivante » pour les découvrir</p>
-      <div class="progress"><div id="bar"></div></div>
-      <div id="list"></div>
-      <div class="next-wrap">
-        <button class="btn" id="next">Raison suivante ➜</button>
+    <section class="hero" aria-labelledby="title">
+      <div class="carnet">
+        <div class="ticket">
+          <div class="paper" aria-hidden="true"><i></i></div>
+          <div class="stub" aria-hidden="true"><span class="num">N° 000</span><small>Carnet d'excuses · 10 tickets</small></div>
+          <div class="face">
+            <h1 id="title"><span id="hello"></span><span id="je">Je</span> suis <span class="scribble">vraiment<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 25 2, 45 9, 70 4 S 95 5, 98 3" /></svg></span> désolé(e)</h1>
+            <p class="lead">J'ai commis une faute, et je le sais. Plutôt que de longs discours, je t'ai préparé 10 raisons de me pardonner. Prends le temps de les lire… une par une.</p>
+            <div class="to-from" id="to-from" hidden>
+              <p class="field printed" id="pour-field" hidden>Pour <span class="hand" id="pour"></span></p>
+              <p class="field printed" id="de-field" hidden>De <span class="hand" id="de"></span></p>
+            </div>
+            <div class="actions">
+              <button class="btn ink" id="start">Ouvrir le carnet<span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="final">
-      <h2>Alors…<span id="ask-name"></span> tu me pardonnes ? 🙏</h2>
-      <p>Je promets de faire mieux. Vraiment.</p>
-      <p class="signature" id="sig" hidden></p>
-      <div class="choices">
-        <button class="btn" id="yes">Oui 💖</button>
-        <button class="btn secondary" id="no">Non 😢</button>
+    <section id="raisons" aria-labelledby="raisons-title">
+      <div class="section-head">
+        <h2 class="section-title" id="raisons-title">10 raisons de me pardonner</h2>
+        <p class="section-sub">Détache les tickets un par un. Les souches restent dans le carnet.</p>
+      </div>
+      <ol class="souches" id="souches" aria-hidden="true"></ol>
+      <p class="sr-only" id="count" aria-live="polite"></p>
+      <div id="list"></div>
+      <div class="next-wrap">
+        <button class="btn" id="next">Ticket suivant<span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section id="final" aria-labelledby="final-title">
+      <div class="ticket jaune" id="final-ticket">
+        <div class="paper" aria-hidden="true"><i></i></div>
+        <div class="stub" aria-hidden="true"><span class="num">N° 011</span><small>Dernier ticket</small></div>
+        <div class="face">
+          <p class="field printed">Bon pour <span class="hand">un pardon</span></p>
+          <h2 id="final-title">Alors…<span id="ask-name"></span> tu me pardonnes ?</h2>
+          <p>Je promets de faire mieux. Vraiment.</p>
+          <p class="signature" id="sig" hidden></p>
+          <div class="choices">
+            <button class="btn ink" id="yes">Oui</button>
+            <button class="btn rose" id="no">Non</button>
+          </div>
+          <div class="stamp granted" aria-hidden="true">Pardon accordé<span id="stamp-date"></span></div>
+          <div id="yay" role="status">
+            <h3 id="yay-title" tabindex="-1">Merci, du fond du cœur !</h3>
+            <p>Tu viens de rendre quelqu'un très heureux. Je te promets de mériter ce pardon chaque jour.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <div id="yay" role="dialog" aria-modal="true" aria-labelledby="yay-title">
-    <div class="big" aria-hidden="true">🥰</div>
-    <h2 id="yay-title">Merci, du fond du cœur !</h2>
-    <p>Tu viens de rendre quelqu'un très heureux. Je te promets de mériter ce pardon chaque jour. 💕</p>
-    <button class="btn secondary" id="close">Fermer</button>
-  </div>
-
-  <footer>Fait avec <span aria-hidden="true">💌</span> et beaucoup de regrets</footer>
+  <footer>Fait avec 💌 et beaucoup de regrets</footer>
 
   <script>
     const reasons = [
-      { icon: "💡", title: "Je reconnais mon erreur", text: "Je ne cherche pas d'excuses ni à me justifier. J'ai eu tort, et je l'assume entièrement." },
-      { icon: "💔", title: "Je regrette sincèrement", text: "Ce n'est pas juste pour la forme : te savoir blessé(e) me fait vraiment mal." },
-      { icon: "📚", title: "J'ai appris la leçon", text: "Cette erreur m'a fait réfléchir. Je comprends maintenant ce qui n'allait pas et pourquoi." },
-      { icon: "🤝", title: "Notre lien vaut plus qu'une erreur", text: "Ce qu'on partage est bien plus fort et plus précieux qu'un faux pas." },
-      { icon: "🌱", title: "Je vais changer", text: "Je ne me contente pas de mots : je vais agir différemment, et tu le verras." },
-      { icon: "👂", title: "Je suis prêt(e) à t'écouter", text: "Si tu as besoin de parler, de vider ton sac ou de me dire ce que tu ressens, je suis là, sans me défendre." },
-      { icon: "🎁", title: "Je vais me rattraper", text: "Je compte bien te prouver, par des gestes concrets, que tu as eu raison de me donner une seconde chance." },
-      { icon: "😊", title: "Tes sourires me manquent", text: "Sans toi, ou avec toi fâché(e), rien n'a vraiment le même goût." },
-      { icon: "🕊️", title: "Le pardon fait du bien à tous les deux", text: "Garder de la rancœur, c'est lourd. Le pardon nous libère et nous permet d'avancer ensemble." },
-      { icon: "❤️", title: "Parce que tu comptes énormément pour moi", text: "Tout simplement. Tu es important(e), et je ne veux pas te perdre pour une bêtise." }
+      { title: "Je reconnais mon erreur", text: "Je ne cherche pas d'excuses ni à me justifier. J'ai eu tort, et je l'assume entièrement." },
+      { title: "Je regrette sincèrement", text: "Ce n'est pas juste pour la forme : te savoir blessé(e) me fait vraiment mal." },
+      { title: "J'ai appris la leçon", text: "Cette erreur m'a fait réfléchir. Je comprends maintenant ce qui n'allait pas et pourquoi." },
+      { title: "Notre lien vaut plus qu'une erreur", text: "Ce qu'on partage est bien plus fort et plus précieux qu'un faux pas." },
+      { title: "Je vais changer", text: "Je ne me contente pas de mots : je vais agir différemment, et tu le verras." },
+      { title: "Je suis prêt(e) à t'écouter", text: "Si tu as besoin de parler, de vider ton sac ou de me dire ce que tu ressens, je suis là, sans me défendre." },
+      { title: "Je vais me rattraper", text: "Je compte bien te prouver, par des gestes concrets, que tu as eu raison de me donner une seconde chance." },
+      { title: "Tes sourires me manquent", text: "Sans toi, ou avec toi fâché(e), rien n'a vraiment le même goût." },
+      { title: "Le pardon fait du bien à tous les deux", text: "Garder de la rancœur, c'est lourd. Le pardon nous libère et nous permet d'avancer ensemble." },
+      { title: "Parce que tu comptes énormément pour moi", text: "Tout simplement. Tu es important(e), et je ne veux pas te perdre pour une bêtise." }
     ];
+    const $ = (id) => document.getElementById(id);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const pad = (n) => String(n).padStart(3, "0");
 
     // Personnalisation via l'URL : ?prenom=Léa&de=Max
     const params = new URLSearchParams(location.search);
@@ -190,75 +380,95 @@
     const prenom = clean(params.get("prenom"));
     const de = clean(params.get("de"));
     if (prenom) {
-      document.getElementById("hello").textContent = prenom + ", ";
-      document.getElementById("je").textContent = "je";
-      document.getElementById("ask-name").textContent = " " + prenom + ",";
-      document.title = prenom + ", pardonne-moi 🙏";
+      $("hello").textContent = prenom + ", ";
+      $("je").textContent = "je";
+      $("ask-name").textContent = " " + prenom + ",";
+      $("pour").textContent = prenom;
+      $("pour-field").hidden = false;
+      document.title = prenom + ", pardonne-moi";
     }
     if (de) {
-      const sig = document.getElementById("sig");
-      sig.textContent = "— " + de;
-      sig.hidden = false;
+      $("sig").textContent = "— " + de;
+      $("sig").hidden = false;
+      $("de").textContent = de;
+      $("de-field").hidden = false;
     }
+    if (prenom || de) $("to-from").hidden = false;
 
-    const list = document.getElementById("list");
+    // Tickets et souches
+    const list = $("list");
+    const souches = $("souches");
     reasons.forEach((r, i) => {
+      const n = i + 1;
+      const li = document.createElement("li");
+      li.textContent = String(n).padStart(2, "0");
+      souches.appendChild(li);
+
       const el = document.createElement("article");
-      el.className = "reason hidden";
+      el.className = "ticket reason hidden";
+      el.style.setProperty("--r", (i % 2 ? 0.7 : -0.6) + "deg");
       el.innerHTML = `
-        <div class="num">${i + 1}</div>
-        <div>
-          <h3><span class="icon">${r.icon}</span>${r.title}</h3>
-          <p>${r.text}</p>
+        <div class="paper" aria-hidden="true"><i></i></div>
+        <div class="stub" aria-hidden="true"><span class="num">N° ${pad(n)}</span><small>Raison ${n} / 10</small></div>
+        <div class="face">
+          <h3 class="field printed">Bon pour <span class="hand"></span></h3>
+          <p></p>
         </div>`;
+      el.querySelector(".hand").textContent = r.title;
+      el.querySelector("p").textContent = r.text;
+      el.setAttribute("aria-label", `Raison ${n} sur 10`);
       list.appendChild(el);
     });
 
     const cards = [...document.querySelectorAll(".reason")];
-    const bar = document.getElementById("bar");
-    const nextBtn = document.getElementById("next");
+    const stubs = [...souches.children];
+    const nextBtn = $("next");
+    const nextLabel = (n) => `Détacher le ticket n° ${n}<span class="arrow" aria-hidden="true">→</span>`;
     let shown = 0;
 
     function showNext() {
       if (shown >= cards.length) return;
       const card = cards[shown];
       card.classList.remove("hidden");
-      requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add("visible")));
+      if (!reduceMotion) card.classList.add("arrive");
+      stubs[shown].classList.add("lue");
       shown++;
-      bar.style.width = (shown / cards.length * 100) + "%";
-      setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
+      $("count").textContent = `${shown} raison${shown > 1 ? "s" : ""} sur 10`;
+      setTimeout(() => card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }), 60);
       if (shown === cards.length) {
-        nextBtn.textContent = "Une dernière question… 💌";
+        nextBtn.innerHTML = 'Une dernière question…<span class="arrow" aria-hidden="true">→</span>';
         nextBtn.onclick = () => {
           nextBtn.parentElement.style.display = "none";
-          document.getElementById("final").classList.add("show");
-          document.getElementById("final").scrollIntoView({ behavior: "smooth" });
+          $("final").classList.add("show");
+          $("final").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+          $("yes").focus({ preventScroll: true });
         };
+      } else {
+        nextBtn.innerHTML = nextLabel(shown + 1);
       }
     }
 
-    document.getElementById("start").onclick = () => {
-      document.getElementById("raisons").classList.add("show");
+    $("start").onclick = () => {
+      $("raisons").classList.add("show");
       showNext();
     };
     nextBtn.onclick = showNext;
 
-    // Le bouton « Non » s'enfuit 😄
-    const noBtn = document.getElementById("no");
-    const noTexts = ["Non 😢", "Tu es sûr(e) ? 🥺", "Vraiment ? 😭", "Réfléchis encore 🙏", "Allez… 💔", "S'il te plaît 🥹"];
-    let noCount = 0;
-    let fleeX = 0, fleeY = 0;
+    // Le bouton « Non » s'enfuit
+    const noBtn = $("no");
+    const yesBtn = $("yes");
+    const noTexts = ["Non", "Tu es sûr(e) ?", "Vraiment ?", "Réfléchis encore", "Allez…", "S'il te plaît"];
+    let noCount = 0, fleeX = 0, fleeY = 0;
     function overlapsYes(x, y, r) {
-      const y2 = document.getElementById("yes").getBoundingClientRect();
-      const pad = 12;
-      return x < y2.right + pad && x + r.width > y2.left - pad && y < y2.bottom + pad && y + r.height > y2.top - pad;
+      const y2 = yesBtn.getBoundingClientRect();
+      const m = 12;
+      return x < y2.right + m && x + r.width > y2.left - m && y < y2.bottom + m && y + r.height > y2.top - m;
     }
     function flee() {
       noCount++;
       noBtn.textContent = noTexts[noCount % noTexts.length];
       const r = noBtn.getBoundingClientRect();
       const margin = 16;
-      // Nouvelle position aléatoire, toujours visible à l'écran
       const baseLeft = r.left - fleeX, baseTop = r.top - fleeY;
       const minX = margin - baseLeft, maxX = window.innerWidth - margin - r.width - baseLeft;
       const minY = -120, maxY = 120;
@@ -269,41 +479,42 @@
         tries++;
       } while ((Math.hypot(nx - fleeX, ny - fleeY) < 90 || overlapsYes(baseLeft + nx, baseTop + ny, r)) && tries < 40);
       fleeX = nx; fleeY = ny;
-      noBtn.style.transform = `translate(${fleeX}px, ${fleeY}px)`;
-      const scale = Math.min(1 + noCount * 0.1, 1.5);
-      document.getElementById("yes").style.transform = `scale(${scale})`;
+      noBtn.style.transform = `translate(${fleeX}px, ${fleeY}px) rotate(${(Math.random() * 10 - 5).toFixed(1)}deg)`;
+      yesBtn.style.transform = `scale(${Math.min(1 + noCount * 0.1, 1.5)})`;
     }
     noBtn.addEventListener("mouseenter", flee);
     noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); flee(); }, { passive: false });
     noBtn.addEventListener("click", (e) => { e.preventDefault(); flee(); });
 
-    // Oui !
-    const yay = document.getElementById("yay");
-    const closeBtn = document.getElementById("close");
-    function closeYay() { yay.classList.remove("show"); document.getElementById("yes").focus(); }
-    document.getElementById("yes").onclick = () => {
-      yay.classList.add("show");
-      closeBtn.focus();
-      for (let i = 0; i < 40; i++) setTimeout(spawnHeart, i * 60);
+    // Oui : le tampon s'abat sur le ticket
+    const ticket = $("final-ticket");
+    $("stamp-date").textContent = new Date().toLocaleDateString("fr-FR").replaceAll("/", ".");
+    yesBtn.onclick = () => {
+      ticket.classList.add("done");
+      $("yay-title").focus({ preventScroll: true });
+      if (!reduceMotion) setTimeout(punchConfetti, 380);
     };
-    closeBtn.onclick = closeYay;
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && yay.classList.contains("show")) closeYay(); });
 
-    // Cœurs flottants
-    const heartsBox = document.getElementById("hearts");
-    const heartEmojis = ["💖", "💕", "💗", "💓", "🌸", "✨"];
-    function spawnHeart() {
-      const h = document.createElement("span");
-      h.className = "heart";
-      h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-      h.style.left = Math.random() * 100 + "vw";
-      h.style.fontSize = 14 + Math.random() * 22 + "px";
-      h.style.animationDuration = 6 + Math.random() * 6 + "s";
-      heartsBox.appendChild(h);
-      setTimeout(() => h.remove(), 13000);
-    }
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setInterval(spawnHeart, window.innerWidth < 600 ? 1400 : 800);
+    // Confettis : les trous du poinçon
+    function punchConfetti() {
+      const stamp = ticket.querySelector(".granted");
+      const box = ticket.getBoundingClientRect();
+      const s = stamp.getBoundingClientRect();
+      const cx = s.left - box.left + s.width / 2, cy = s.top - box.top + s.height / 2;
+      const colors = ["#ff9db5", "#4b2a8c", "#a8001c", "#1e3d37", "#ffffff"];
+      for (let i = 0; i < 34; i++) {
+        const c = document.createElement("span");
+        c.className = "confetti";
+        c.style.left = cx + "px"; c.style.top = cy + "px";
+        c.style.background = colors[i % colors.length];
+        ticket.appendChild(c);
+        const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 140;
+        c.animate([
+          { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d + 60}px)) scale(.6)`, opacity: 0 }
+        ], { duration: 900 + Math.random() * 600, easing: "cubic-bezier(.16,1,.3,1)", fill: "forwards" })
+          .onfinish = () => c.remove();
+      }
     }
   </script>
 </body>
