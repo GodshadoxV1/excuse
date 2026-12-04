@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pardonne-moi 🙏</title>
-  <meta name="description" content="10 raisons de me pardonner" />
+  <meta name="description" content="J'ai fait une erreur. Voici 10 raisons de me pardonner 💌" />
+  <meta name="theme-color" content="#fde2e4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="J'ai quelque chose à te dire… 💌" />
+  <meta property="og:description" content="10 raisons de me pardonner. Prends 2 minutes pour les lire 🥺" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
   <style>
     :root {
@@ -30,7 +37,7 @@
     /* Cœurs flottants en arrière-plan */
     .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .heart {
-      position: absolute; bottom: -40px; font-size: 20px; opacity: .55;
+      position: absolute; bottom: -40px; font-size: 20px; opacity: .35;
       animation: float linear forwards;
     }
     @keyframes float {
@@ -46,6 +53,7 @@
     }
     .hero .emoji { font-size: 72px; animation: bob 2.4s ease-in-out infinite; }
     @keyframes bob { 50% { transform: translateY(-10px); } }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; letter-spacing: -.01em; }
     h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.15; }
     h1 span { color: var(--accent); }
     .hero p { font-size: 1.15rem; color: var(--muted); max-width: 520px; }
@@ -57,6 +65,7 @@
       box-shadow: 0 8px 20px #e11d4840; transition: transform .2s, box-shadow .2s;
     }
     .btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 26px #e11d4855; }
+    .btn:focus-visible { outline: 3px solid #3f1d2b; outline-offset: 3px; }
     .btn.secondary { background: #fff; color: var(--accent); box-shadow: 0 6px 16px #0000001a; }
 
     /* Raisons */
@@ -95,7 +104,8 @@
     #final h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin-bottom: 12px; }
     #final p { color: var(--muted); margin-bottom: 30px; }
     .choices { position: relative; display: flex; justify-content: center; gap: 20px; min-height: 70px; }
-    #no { position: relative; transition: left .25s, top .25s; }
+    #no { position: relative; z-index: 2; transition: transform .25s ease; touch-action: manipulation; }
+    #yes { transition: transform .25s ease; }
 
     /* Message de réussite */
     #yay {
@@ -109,6 +119,8 @@
     #yay h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--accent); }
     #yay p { color: var(--muted); max-width: 480px; font-size: 1.1rem; }
 
+    .name { color: var(--accent); }
+    .signature { font-family: "Fraunces", Georgia, serif; font-style: italic; color: var(--text); margin-top: 6px; }
     footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 30px 0; position: relative; z-index: 1; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -122,15 +134,15 @@
 
   <main>
     <section class="hero">
-      <div class="emoji">🥺</div>
-      <h1>Je suis <span>vraiment désolé(e)</span></h1>
-      <p>J'ai commis une faute, et je le sais. Plutôt que de longs discours, je t'ai préparé 10 raisons de me pardonner. Prends le temps de les lire… une par une. 💕</p>
+      <div class="emoji" aria-hidden="true">🥺</div>
+      <h1><span id="hello" class="name"></span><span id="je">Je</span> suis <span class="name">vraiment désolé(e)</span></h1>
+      <p>J'ai commis une faute, et je le sais. Plutôt que de longs discours, je t'ai préparé 10 raisons de me pardonner. Prends le temps de les lire… une par une. 💕</p>
       <button class="btn" id="start">Voir les 10 raisons</button>
     </section>
 
     <section id="raisons">
       <h2 class="section-title">10 raisons de me pardonner</h2>
-      <p class="section-sub">Clique sur « Raison suivante » pour les découvrir</p>
+      <p class="section-sub">Clique sur « Raison suivante » pour les découvrir</p>
       <div class="progress"><div id="bar"></div></div>
       <div id="list"></div>
       <div class="next-wrap">
@@ -139,8 +151,9 @@
     </section>
 
     <section id="final">
-      <h2>Alors… tu me pardonnes ? 🙏</h2>
+      <h2>Alors…<span id="ask-name"></span> tu me pardonnes ? 🙏</h2>
       <p>Je promets de faire mieux. Vraiment.</p>
+      <p class="signature" id="sig" hidden></p>
       <div class="choices">
         <button class="btn" id="yes">Oui 💖</button>
         <button class="btn secondary" id="no">Non 😢</button>
@@ -148,28 +161,45 @@
     </section>
   </main>
 
-  <div id="yay" role="dialog" aria-live="polite">
-    <div class="big">🥰</div>
-    <h2>Merci, du fond du cœur !</h2>
+  <div id="yay" role="dialog" aria-modal="true" aria-labelledby="yay-title">
+    <div class="big" aria-hidden="true">🥰</div>
+    <h2 id="yay-title">Merci, du fond du cœur !</h2>
     <p>Tu viens de rendre quelqu'un très heureux. Je te promets de mériter ce pardon chaque jour. 💕</p>
     <button class="btn secondary" id="close">Fermer</button>
   </div>
 
-  <footer>Fait avec 💌 et beaucoup de regrets</footer>
+  <footer>Fait avec <span aria-hidden="true">💌</span> et beaucoup de regrets</footer>
 
   <script>
     const reasons = [
       { icon: "💡", title: "Je reconnais mon erreur", text: "Je ne cherche pas d'excuses ni à me justifier. J'ai eu tort, et je l'assume entièrement." },
-      { icon: "💔", title: "Je regrette sincèrement", text: "Ce n'est pas juste pour la forme : te savoir blessé(e) me fait vraiment mal." },
+      { icon: "💔", title: "Je regrette sincèrement", text: "Ce n'est pas juste pour la forme : te savoir blessé(e) me fait vraiment mal." },
       { icon: "📚", title: "J'ai appris la leçon", text: "Cette erreur m'a fait réfléchir. Je comprends maintenant ce qui n'allait pas et pourquoi." },
       { icon: "🤝", title: "Notre lien vaut plus qu'une erreur", text: "Ce qu'on partage est bien plus fort et plus précieux qu'un faux pas." },
-      { icon: "🌱", title: "Je vais changer", text: "Je ne me contente pas de mots : je vais agir différemment, et tu le verras." },
+      { icon: "🌱", title: "Je vais changer", text: "Je ne me contente pas de mots : je vais agir différemment, et tu le verras." },
       { icon: "👂", title: "Je suis prêt(e) à t'écouter", text: "Si tu as besoin de parler, de vider ton sac ou de me dire ce que tu ressens, je suis là, sans me défendre." },
       { icon: "🎁", title: "Je vais me rattraper", text: "Je compte bien te prouver, par des gestes concrets, que tu as eu raison de me donner une seconde chance." },
       { icon: "😊", title: "Tes sourires me manquent", text: "Sans toi, ou avec toi fâché(e), rien n'a vraiment le même goût." },
       { icon: "🕊️", title: "Le pardon fait du bien à tous les deux", text: "Garder de la rancœur, c'est lourd. Le pardon nous libère et nous permet d'avancer ensemble." },
       { icon: "❤️", title: "Parce que tu comptes énormément pour moi", text: "Tout simplement. Tu es important(e), et je ne veux pas te perdre pour une bêtise." }
     ];
+
+    // Personnalisation via l'URL : ?prenom=Léa&de=Max
+    const params = new URLSearchParams(location.search);
+    const clean = (v) => (v || "").trim().slice(0, 30);
+    const prenom = clean(params.get("prenom"));
+    const de = clean(params.get("de"));
+    if (prenom) {
+      document.getElementById("hello").textContent = prenom + ", ";
+      document.getElementById("je").textContent = "je";
+      document.getElementById("ask-name").textContent = " " + prenom + ",";
+      document.title = prenom + ", pardonne-moi 🙏";
+    }
+    if (de) {
+      const sig = document.getElementById("sig");
+      sig.textContent = "— " + de;
+      sig.hidden = false;
+    }
 
     const list = document.getElementById("list");
     reasons.forEach((r, i) => {
@@ -213,30 +243,51 @@
     };
     nextBtn.onclick = showNext;
 
-    // Le bouton « Non » s'enfuit 😄
+    // Le bouton « Non » s'enfuit 😄
     const noBtn = document.getElementById("no");
     const noTexts = ["Non 😢", "Tu es sûr(e) ? 🥺", "Vraiment ? 😭", "Réfléchis encore 🙏", "Allez… 💔", "S'il te plaît 🥹"];
     let noCount = 0;
+    let fleeX = 0, fleeY = 0;
+    function overlapsYes(x, y, r) {
+      const y2 = document.getElementById("yes").getBoundingClientRect();
+      const pad = 12;
+      return x < y2.right + pad && x + r.width > y2.left - pad && y < y2.bottom + pad && y + r.height > y2.top - pad;
+    }
     function flee() {
       noCount++;
       noBtn.textContent = noTexts[noCount % noTexts.length];
-      const x = (Math.random() - 0.5) * Math.min(window.innerWidth - 160, 500);
-      const y = (Math.random() - 0.5) * 160;
-      noBtn.style.left = x + "px";
-      noBtn.style.top = y + "px";
-      const yes = document.getElementById("yes");
-      const scale = Math.min(1 + noCount * 0.12, 2);
-      yes.style.transform = `scale(${scale})`;
+      const r = noBtn.getBoundingClientRect();
+      const margin = 16;
+      // Nouvelle position aléatoire, toujours visible à l'écran
+      const baseLeft = r.left - fleeX, baseTop = r.top - fleeY;
+      const minX = margin - baseLeft, maxX = window.innerWidth - margin - r.width - baseLeft;
+      const minY = -120, maxY = 120;
+      let nx, ny, tries = 0;
+      do {
+        nx = minX + Math.random() * (maxX - minX);
+        ny = minY + Math.random() * (maxY - minY);
+        tries++;
+      } while ((Math.hypot(nx - fleeX, ny - fleeY) < 90 || overlapsYes(baseLeft + nx, baseTop + ny, r)) && tries < 40);
+      fleeX = nx; fleeY = ny;
+      noBtn.style.transform = `translate(${fleeX}px, ${fleeY}px)`;
+      const scale = Math.min(1 + noCount * 0.1, 1.5);
+      document.getElementById("yes").style.transform = `scale(${scale})`;
     }
     noBtn.addEventListener("mouseenter", flee);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); flee(); }, { passive: false });
     noBtn.addEventListener("click", (e) => { e.preventDefault(); flee(); });
 
     // Oui !
+    const yay = document.getElementById("yay");
+    const closeBtn = document.getElementById("close");
+    function closeYay() { yay.classList.remove("show"); document.getElementById("yes").focus(); }
     document.getElementById("yes").onclick = () => {
-      document.getElementById("yay").classList.add("show");
+      yay.classList.add("show");
+      closeBtn.focus();
       for (let i = 0; i < 40; i++) setTimeout(spawnHeart, i * 60);
     };
-    document.getElementById("close").onclick = () => document.getElementById("yay").classList.remove("show");
+    closeBtn.onclick = closeYay;
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && yay.classList.contains("show")) closeYay(); });
 
     // Cœurs flottants
     const heartsBox = document.getElementById("hearts");
@@ -252,7 +303,7 @@
       setTimeout(() => h.remove(), 13000);
     }
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setInterval(spawnHeart, 700);
+      setInterval(spawnHeart, window.innerWidth < 600 ? 1400 : 800);
     }
   </script>
 </body>
