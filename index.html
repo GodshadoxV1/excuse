@@ -419,7 +419,7 @@
       will-change: transform;
     }
 
-    /* Cœurs de papier après le « Oui » */
+    /* Confettis après le « Oui » */
     .flutter { position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
     .flutter svg { position: absolute; bottom: -3rem; filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--shadow) 25%, transparent)); }
 
@@ -606,15 +606,15 @@
   <script>
     const reasons = [
       { title: "Je reconnais mon erreur", text: "Je ne cherche pas d’excuses ni à me justifier. J’ai eu tort, et je l’assume entièrement." },
-      { title: "Je regrette sincèrement", text: "Ce n’est pas juste pour la forme : te savoir blessé(e) me fait vraiment mal." },
+      { title: "Je regrette sincèrement", text: "Ce n’est pas juste pour la forme : te savoir blessée me fait vraiment mal." },
       { title: "J’ai appris la leçon", text: "Cette erreur m’a fait réfléchir. Je comprends maintenant ce qui n’allait pas et pourquoi." },
       { title: "Notre lien vaut plus qu’une erreur", text: "Ce qu’on partage est bien plus fort et plus précieux qu’un faux pas." },
       { title: "Je vais changer", text: "Je ne me contente pas de mots : je vais agir différemment, et tu le verras." },
       { title: "Je suis prêt(e) à t’écouter", text: "Si tu as besoin de parler, de vider ton sac ou de me dire ce que tu ressens, je suis là, sans me défendre." },
       { title: "Je vais me rattraper", text: "Je compte bien te prouver, par des gestes concrets, que tu as eu raison de me donner une seconde chance." },
-      { title: "Tes sourires me manquent", text: "Sans toi, ou avec toi fâché(e), rien n’a vraiment le même goût." },
+      { title: "Tes sourires me manquent", text: "Sans toi, ou avec toi fâchée, rien n’a vraiment le même goût." },
       { title: "Le pardon fait du bien à tous les deux", text: "Garder de la rancœur, c’est lourd. Le pardon nous libère et nous permet d’avancer ensemble." },
-      { title: "Parce que tu comptes énormément pour moi", text: "Tout simplement. Tu es important(e), et je ne veux pas te perdre pour une bêtise." }
+      { title: "Parce que tu comptes énormément pour moi", text: "Tout simplement. Tu es importante, et je ne veux pas te perdre pour une bêtise." }
     ];
     const $ = (id) => document.getElementById(id);
     const reduceMotion = false; // les animations jouent même si Windows / le téléphone demande de les réduire
@@ -623,7 +623,7 @@
     // Personnalisation via l’URL : ?prenom=Léa&de=Max
     const params = new URLSearchParams(location.search);
     const clean = (v) => (v || "").trim().slice(0, 30);
-    const prenom = clean(params.get("prenom"));
+    const prenom = clean(params.get("prenom")) || "Zoé";
     const de = clean(params.get("de"));
     if (prenom) {
       $("env-pour").textContent = prenom;
@@ -1036,7 +1036,7 @@
     // Le bouton « Non » s’enfuit
     const noBtn = $("no");
     const yesBtn = $("yes");
-    const noTexts = ["Non", "Tu es sûr(e) ?", "Vraiment ?", "Réfléchis encore", "Allez…", "S’il te plaît"];
+    const noTexts = ["Non", "Tu es sûre ?", "Vraiment ?", "Réfléchis encore", "Allez…", "S’il te plaît"];
     let noCount = 0, fleeX = 0, fleeY = 0;
     function overlapsYes(x, y, r) {
       const y2 = yesBtn.getBoundingClientRect();
@@ -1078,28 +1078,46 @@
         stampAt(ticket.querySelector(".granted"), () => {});
         setTimeout(punchConfetti, impact + 60);
         setTimeout(punchConfetti, impact + 330);
-        setTimeout(paperHearts, impact + 480);
+        setTimeout(confettiRain, impact + 120);
       }
     };
 
-    // Cœurs de papier qui s’envolent
-    function paperHearts() {
+    // Pluie de confettis
+    function confettiRain() {
       const box = document.createElement("div");
       box.className = "flutter";
       box.setAttribute("aria-hidden", "true");
       document.body.appendChild(box);
-      const fills = ["#ff9db5", "#ffd23f", "#e9809b", "#ffffff"];
-      for (let i = 0; i < 22; i++) {
-        const size = 18 + Math.random() * 26;
-        box.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="left:${Math.random() * 100}vw"><path fill="${fills[i % fills.length]}" d="M12 21s-7.4-4.6-9.5-9.1C1 8.6 3.1 5 6.6 5c2.1 0 3.6 1.2 5.4 3.2C13.8 6.2 15.3 5 17.4 5c3.5 0 5.6 3.6 4.1 6.9C19.4 16.4 12 21 12 21z"/></svg>`);
-        const h = box.lastElementChild;
-        const sway = (Math.random() * 2 - 1) * 80;
-        h.animate([
-          { transform: "translate(0, 0) rotate(0deg)", opacity: 0 },
-          { opacity: 1, offset: .1 },
-          { transform: `translate(${sway}px, -60vh) rotate(${sway / 3}deg)`, offset: .6 },
-          { transform: `translate(${-sway / 2}px, -115vh) rotate(${-sway / 4}deg)`, opacity: 0 }
-        ], { duration: 3800 + Math.random() * 2400, delay: Math.random() * 1400, easing: "ease-out", fill: "both" });
+      const colors = ["#ff9db5", "#ffd23f", "#a8001c", "#6c45b5", "#ffffff", "#5fd3b5", "#ff7a59"];
+      const W = innerWidth, H = innerHeight;
+      // deux canons sur les côtés, puis une pluie depuis le haut
+      for (let i = 0; i < 150; i++) {
+        const p = document.createElement("i");
+        const w = 6 + Math.random() * 7, h = Math.random() < .3 ? w : w * (1.6 + Math.random());
+        p.style.cssText = `position:absolute;width:${w}px;height:${h}px;background:${colors[i % colors.length]};border-radius:${Math.random() < .25 ? "50%" : "2px"};left:0;top:0`;
+        box.appendChild(p);
+        const spin = (Math.random() * 2 - 1) * 900, flip = 360 + Math.random() * 1080;
+        let frames, duration, delay;
+        if (i < 80) {
+          const left = i % 2 === 0;
+          const x0 = left ? -20 : W + 20, y0 = H * .85;
+          const vx = (left ? 1 : -1) * W * (.25 + Math.random() * .45), up = H * (.45 + Math.random() * .45);
+          frames = [
+            { transform: `translate(${x0}px, ${y0}px) rotate(0deg) rotateX(0deg)`, opacity: 1 },
+            { transform: `translate(${x0 + vx * .7}px, ${y0 - up}px) rotate(${spin * .4}deg) rotateX(${flip * .4}deg)`, opacity: 1, offset: .3, easing: "cubic-bezier(.3, 0, .7, 1)" },
+            { transform: `translate(${x0 + vx}px, ${H + 40}px) rotate(${spin}deg) rotateX(${flip}deg)`, opacity: .9 }
+          ];
+          duration = 2600 + Math.random() * 1600; delay = Math.random() * 250;
+        } else {
+          const x = Math.random() * W, sway = (Math.random() * 2 - 1) * 90;
+          frames = [
+            { transform: `translate(${x}px, -30px) rotate(0deg) rotateX(0deg)`, opacity: 1 },
+            { transform: `translate(${x + sway}px, ${H * .5}px) rotate(${spin * .5}deg) rotateX(${flip * .5}deg)`, offset: .5 },
+            { transform: `translate(${x - sway * .5}px, ${H + 40}px) rotate(${spin}deg) rotateX(${flip}deg)`, opacity: .9 }
+          ];
+          duration = 3200 + Math.random() * 2200; delay = 400 + Math.random() * 1600;
+        }
+        p.animate(frames, { duration, delay, easing: "linear", fill: "both" });
       }
       setTimeout(() => box.remove(), 8000);
     }

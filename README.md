@@ -18,7 +18,7 @@ https://godshadoxv1.github.io/excuse/?prenom=Léa&de=Max
 
 | Paramètre | Effet |
 |-----------|-------|
-| `prenom`  | Le prénom de la personne : il s'écrit sur l'enveloppe (« Pour Léa »), dans le titre et dans la question finale. |
+| `prenom`  | Le prénom de la personne : il s'écrit sur l'enveloppe (« Pour Léa »), dans le titre et dans la question finale. Sans ce paramètre, le site affiche **Zoé**. |
 | `de`      | Ton prénom : il apparaît comme signature sur le carnet et sous la question finale. |
 
 Tu peux utiliser un seul des deux, ou aucun. Remplace Léa et Max par les vrais prénoms, puis envoie le lien par SMS, WhatsApp, Instagram…
@@ -28,7 +28,7 @@ Tu peux utiliser un seul des deux, ou aucun. Remplace Léa et Max par les vrais 
 1. **L'enveloppe** : touche n'importe où pour l'ouvrir. Les 10 tickets sortent un par un, puis le carnet apparaît.
 2. **Le carnet** : appuie sur « Ouvrir le carnet ». Les tickets tombent en pile.
 3. **Les 10 raisons** : touche n'importe où pour prendre le premier ticket. Chaque toucher suivant le tamponne « Lu » et sort le ticket suivant.
-4. **La question finale** : après le 10e ticket, touche encore une fois. Le bouton « Non » s'enfuit, le « Oui » fait tomber le tampon « Pardon accordé » 🎉
+4. **La question finale** : après le 10e ticket, touche encore une fois. Le bouton « Non » s'enfuit, le « Oui » fait tomber le tampon « Pardon accordé » et une pluie de confettis 🎉
 
 Au clavier : `Entrée` pour avancer, `Échap` pour tamponner le ticket ouvert.
 
