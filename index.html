@@ -1175,7 +1175,7 @@
       const W = innerWidth, H = innerHeight;
       // deux canons sur les côtés, puis une pluie depuis le haut
       const N = lite ? 55 : 150; // moins de confettis sur téléphone, pour rester fluide
-      const flipX = (deg) => (lite ? "" : `${flipX(deg)}`); // pas de 3D sur téléphone
+      const flipX = (deg) => (lite ? "" : ` rotateX(${deg}deg)`); // pas de 3D sur téléphone
       for (let i = 0; i < N; i++) {
         const p = document.createElement("i");
         const w = 6 + Math.random() * 7, h = Math.random() < .3 ? w : w * (1.6 + Math.random());
