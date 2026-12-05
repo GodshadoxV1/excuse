@@ -286,6 +286,7 @@
     }
     #final .field .hand { font-size: 1.5rem; }
     #final p { font-size: 1.15rem; }
+    .oe { letter-spacing: -.22em; margin-right: .1em; }
     .signature { font-size: 1.35rem; font-weight: 700; margin-top: .3rem; }
     .choices { position: relative; display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.6rem; min-height: 3.4rem; }
     #yes { transition: transform .3s var(--ease-out); z-index: 1; }
@@ -389,6 +390,13 @@
     }
     .env-postmark span { font-variant-numeric: tabular-nums; }
     .opening .envelope, .opening .env-seal, .opening .env-btn { animation: none; }
+    @media (pointer: coarse), (max-width: 700px) {
+      /* Sur téléphone : ombre fixe au lieu d’un filtre recalculé à chaque image */
+      .opening .envelope { filter: none; }
+      .opening .env-back { box-shadow: 0 1rem 1.6rem rgba(10, 20, 18, .4); }
+      .stamp { mix-blend-mode: normal; }
+      .mini { box-shadow: none; }
+    }
     .opening .env-seal { transform: scale(0) rotate(40deg); }
     .opening .env-flap { transform: rotateX(180deg); transition-delay: .2s; }
     .flap-back .env-flap { z-index: 1; }
@@ -470,10 +478,11 @@
     .flight .paper { filter: none; }
     .flight { box-shadow: none; }
     .reader[hidden] { display: none; }
+    .reading #table, .reading footer { visibility: hidden; }
     .reader-stage { width: min(94vw, 36rem); perspective: 1200px; }
     .reader .reason { --r: -1deg; }
     .reader-actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
-    .reason .face { padding-bottom: 2.4rem; }
+    .reason .face { padding-bottom: 3.6rem; }
     .stamp.lu {
       right: 1.1rem; bottom: .7rem; font-size: 1.25rem; padding: .1rem .7rem; transform: rotate(-9deg);
       opacity: 0; visibility: hidden;
@@ -578,7 +587,7 @@
           </div>
           <div class="stamp granted" aria-hidden="true">Pardon accordé<span id="stamp-date"></span></div>
           <div id="yay" role="status">
-            <h3 id="yay-title" tabindex="-1">Merci, du fond du cœur !</h3>
+            <h3 id="yay-title" tabindex="-1">Merci, du fond du c<span class="oe">œ</span>ur !</h3>
             <p>Tu viens de rendre quelqu’un très heureux. Je te promets de mériter ce pardon chaque jour.</p>
           </div>
         </div>
@@ -698,6 +707,13 @@
       const env = document.querySelector(".envelope");
       const letter = document.querySelector(".env-letter");
       const W = env.offsetWidth, H = env.offsetHeight;
+      const box = env.getBoundingClientRect();
+      const mw = W * .086, mh = mw / .56;
+      // écart horizontal et hauteur de l’arche limités à la place disponible à l’écran
+      const cx = box.left + W / 2;
+      const spread = Math.max(W * .2, Math.min(W * .47, Math.min(cx, innerWidth - cx) - mw * 1.6 - 8));
+      const room = box.top + H * .52 - mh * .6 - 6;
+      const k = Math.max(.45, Math.min(1, room / (H * 1.04)));
       for (let i = 0; i < 10; i++) {
         const m = document.createElement("div");
         m.className = "mini" + (i % 4 === 3 ? " jaune" : "");
@@ -705,15 +721,15 @@
         m.setAttribute("aria-hidden", "true");
         env.insertBefore(m, letter);
         const side = (i - 4.5) / 4.5;
-        const x = side * W * .47;
-        const y = -H * (.62 + .42 * (1 - side * side));
+        const x = side * spread;
+        const y = -H * (.62 + .42 * (1 - side * side)) * k;
         const r = side * 26;
         const delay = i * 170;
         m._fan = { x, y, r };
         // le ticket glisse d’abord tout droit hors de l’enveloppe, puis rejoint sa place dans l’éventail
         anims.push(m.animate([
           { transform: "translate(0, 0) rotate(0deg) scale(.85)", opacity: 0 },
-          { transform: `translate(0, ${-H * .75}px) rotate(0deg) scale(1.15)`, opacity: 1, offset: .4, easing: "cubic-bezier(.2, .8, .3, 1)" },
+          { transform: `translate(0, ${-H * .75 * k}px) rotate(0deg) scale(1.15)`, opacity: 1, offset: .4, easing: "cubic-bezier(.2, .8, .3, 1)" },
           { transform: `translate(${x}px, ${y}px) rotate(${r}deg) scale(1)`, opacity: 1 }
         ], { duration: 950, delay, easing: SPRING, fill: "both" }));
         later(delay + 200, () => m.classList.add("out"));
@@ -897,6 +913,7 @@
       card.classList.remove("hidden");
       stage.appendChild(card);
       reader.hidden = false;
+      root.classList.add("reading");
       document.body.style.overflow = "hidden";
       if (!reduceMotion) {
         card.style.visibility = "hidden";
@@ -989,7 +1006,7 @@
       current = null;
       shown++;
       const more = shown < cards.length;
-      if (!more) { reader.hidden = true; document.body.style.overflow = ""; }
+      if (!more) { reader.hidden = true; root.classList.remove("reading"); document.body.style.overflow = ""; }
       stampBtn.disabled = false;
       $("count").textContent = `${shown} ticket${shown > 1 ? "s" : ""} lu${shown > 1 ? "s" : ""} sur 10`;
       let flight = Promise.resolve();
@@ -1097,6 +1114,9 @@
       ticket.style.setProperty("--granted-delay", reduceMotion ? "0s" : (impact / 1000) + "s");
       ticket.classList.add("done");
       $("yay-title").focus({ preventScroll: true });
+      // Petit écran : on fait défiler pour que le tampon « Pardon accordé » soit bien visible
+      const tb = ticket.getBoundingClientRect();
+      if (tb.bottom > innerHeight - 8) ticket.scrollIntoView({ behavior: "smooth", block: "end" });
       if (!reduceMotion) {
         stampAt(ticket.querySelector(".granted"), () => {});
         setTimeout(punchConfetti, impact + 60);
