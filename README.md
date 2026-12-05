@@ -1,4 +1,4 @@
-# Pardonne-moi 💌
+# Pardonne-moi 🙏
 
 Un carnet d'excuses en ligne : une enveloppe à ouvrir, 10 tickets « Bon pour » à lire un par un, un tampon « Lu » sur chacun, puis une dernière question… « Tu me pardonnes ? ».
 
