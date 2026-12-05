@@ -286,6 +286,7 @@
     }
     #final .field .hand { font-size: 1.5rem; }
     #final p { font-size: 1.15rem; }
+    .reason sub { font-size: .68em; line-height: 0; vertical-align: -.3em; }
     .oe { letter-spacing: -.22em; margin-right: .1em; }
     .signature { font-size: 1.35rem; font-weight: 700; margin-top: .3rem; }
     .choices { position: relative; display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.6rem; min-height: 3.4rem; }
@@ -836,7 +837,15 @@
           <p></p>
         </div>`;
       el.querySelector(".hand").textContent = r.title;
-      el.querySelector("p").textContent = r.text;
+      // Texte du ticket ; « H2O » s’écrit comme la formule chimique, avec le 2 en indice
+      const para = el.querySelector("p");
+      r.text.split(/(H2O)/).forEach((part) => {
+        if (part === "H2O") {
+          const sub = document.createElement("sub");
+          sub.textContent = "2";
+          para.append("H", sub, "O");
+        } else if (part) para.append(part);
+      });
       el.setAttribute("aria-label", `Raison ${n} sur 10`);
       list.appendChild(el);
     });
