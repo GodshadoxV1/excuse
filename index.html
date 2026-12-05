@@ -259,7 +259,6 @@
     .reason .field .hand { font-size: 1.45rem; line-height: 1.15; }
     .reason .face p { font-size: 1.14rem; line-height: 1.5; color: var(--ink); max-width: 46ch; }
     .reason.hidden { display: none; }
-    .reason { will-change: transform; }
     .reason.arrive .num { animation: stampin .7s .25s var(--spring) both; }
     .reason.arrive .field .hand { animation: write 1.1s .35s cubic-bezier(.45, .05, .25, 1) both; }
     .reason.arrive .face p { animation: rise .8s .8s var(--ease-out) both; }
@@ -310,6 +309,7 @@
     #yay p { margin-top: .4rem; max-width: 46ch; }
     .done .choices { display: none; }
     #final .done .face { padding-bottom: 6.5rem; }
+    .fx { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; contain: strict; }
     .confetti { position: absolute; width: 9px; height: 9px; border-radius: 50%; pointer-events: none; z-index: 6; }
 
     .foot-heart { width: 1.1em; height: 1.1em; vertical-align: -.15em; fill: var(--rose); }
@@ -512,6 +512,32 @@
     @media (prefers-reduced-motion: reduce) {
       .envelope, .env-seal { animation: none !important; }
     }
+
+    /* ───────── Mode léger pour téléphones (iPhone X, etc.) ─────────
+       Safari redessine les textures, filtres et masques à chaque image d’animation :
+       sur écran tactile on garde le même look avec des effets beaucoup moins coûteux. */
+    @media (pointer: coarse), (max-width: 700px) {
+      body { background-image: radial-gradient(120% 80% at 50% 0%, var(--board-hi) 0%, var(--board) 55%, var(--board-deep) 100%); background-attachment: scroll; }
+      /* papier : pas de texture de bruit ni d’ombre floue, une ombre simple à la place */
+      .paper { filter: none; }
+      .paper i { background-image: linear-gradient(180deg, rgba(255, 248, 249, .18), transparent 40%); }
+      .ticket { box-shadow: 0 .5rem .9rem rgba(10, 20, 18, .3); border-radius: 5px; }
+      .env-front, .env-flap { background-image: none; }
+      .envelope { filter: none; animation: none; }
+      .env-back { box-shadow: 0 1rem 1.6rem rgba(10, 20, 18, .4); }
+      .env-seal { animation: none; }
+      /* tampons : bordure nette, sans masque de texture */
+      .stamp { -webkit-mask: none; mask: none; mix-blend-mode: normal; }
+      /* tickets à plat (2D) : pas de perspective 3D permanente */
+      .tilt { transform: rotate(var(--r, 0deg)); transition: none; }
+      .back { box-shadow: none; transition: none; }
+      .mini, .btn { box-shadow: none; }
+      .carnet::before, .carnet::after { box-shadow: none; }
+      .scribble path { stroke-dasharray: none; }
+      .opened .scribble path { animation: none; stroke-dashoffset: 0; }
+      .lead .w { display: inline; }
+      .opened .lead .w { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -636,6 +662,7 @@
       { title: "Parce que tu comptes énormément pour moi", text: "Tout simplement. Tu es importante, et je ne veux pas te perdre pour de l’H2O." }
     ];
     const $ = (id) => document.getElementById(id);
+    const lite = matchMedia("(pointer: coarse), (max-width: 700px)").matches; // téléphone : effets allégés
     const reduceMotion = false; // les animations jouent même si Windows / le téléphone demande de les réduire
     const pad = (n) => String(n).padStart(3, "0");
 
@@ -673,8 +700,8 @@
     const later = (ms, fn) => timers.push(setTimeout(() => { try { fn(); } catch (err) { console.warn(err); skipOpening(); } }, ms));
     const rand = (a, b) => a + Math.random() * (b - a);
 
-    // Les mots de l’accueil apparaissent un par un
-    if (!reduceMotion) {
+    // Les mots de l’accueil apparaissent un par un (pas sur téléphone : 40 animations de moins)
+    if (!reduceMotion && !lite) {
       const lead = document.querySelector(".hero .lead");
       const words = lead.textContent.split(" ");
       lead.textContent = "";
@@ -975,12 +1002,16 @@
       setTimeout(onImpact, 1250 * .55);
       return a.finished.then(() => { tool.hidden = true; document.body.appendChild(tool); });
     }
+    // Calque d’effets au-dessus de tout : les particules ne forcent plus le ticket à se redessiner à chaque image
+    const fx = document.createElement("div");
+    fx.className = "fx"; fx.setAttribute("aria-hidden", "true");
+    document.body.appendChild(fx);
     function inkSplash(box, cx, cy) {
       for (let i = 0; i < 12; i++) {
         const d = document.createElement("span");
         d.className = "ink-dot";
         d.style.left = cx + "px"; d.style.top = cy + "px";
-        box.appendChild(d);
+        fx.appendChild(d);
         const a = Math.random() * Math.PI * 2, dist = 30 + Math.random() * 50;
         d.animate([
           { transform: "translate(-50%, -50%) scale(1)", opacity: .9 },
@@ -1006,7 +1037,7 @@
         if (!reduceMotion) {
           card.animate([{ transform: "rotate(-1deg) translateY(0)" }, { transform: "rotate(-.4deg) translateY(4px)" }, { transform: "rotate(-1deg) translateY(0)" }], { duration: 300, easing: "ease-out" });
           const b = card.getBoundingClientRect(), m = mark.getBoundingClientRect();
-          inkSplash(card, m.left - b.left + m.width / 2, m.top - b.top + m.height / 2);
+          inkSplash(fx, m.left + m.width / 2, m.top + m.height / 2);
         }
       });
       if (!reduceMotion) await new Promise((res) => setTimeout(res, 200));
@@ -1143,7 +1174,8 @@
       const colors = ["#ff9db5", "#ffd23f", "#a8001c", "#6c45b5", "#ffffff", "#5fd3b5", "#ff7a59"];
       const W = innerWidth, H = innerHeight;
       // deux canons sur les côtés, puis une pluie depuis le haut
-      const N = innerWidth < 700 ? 90 : 150; // moins de confettis sur téléphone, pour rester fluide
+      const N = lite ? 55 : 150; // moins de confettis sur téléphone, pour rester fluide
+      const flipX = (deg) => (lite ? "" : `${flipX(deg)}`); // pas de 3D sur téléphone
       for (let i = 0; i < N; i++) {
         const p = document.createElement("i");
         const w = 6 + Math.random() * 7, h = Math.random() < .3 ? w : w * (1.6 + Math.random());
@@ -1156,17 +1188,17 @@
           const x0 = left ? -20 : W + 20, y0 = H * .85;
           const vx = (left ? 1 : -1) * W * (.25 + Math.random() * .45), up = H * (.45 + Math.random() * .45);
           frames = [
-            { transform: `translate(${x0}px, ${y0}px) rotate(0deg) rotateX(0deg)`, opacity: 1 },
-            { transform: `translate(${x0 + vx * .7}px, ${y0 - up}px) rotate(${spin * .4}deg) rotateX(${flip * .4}deg)`, opacity: 1, offset: .3, easing: "cubic-bezier(.3, 0, .7, 1)" },
-            { transform: `translate(${x0 + vx}px, ${H + 40}px) rotate(${spin}deg) rotateX(${flip}deg)`, opacity: .9 }
+            { transform: `translate(${x0}px, ${y0}px) rotate(0deg)`, opacity: 1 },
+            { transform: `translate(${x0 + vx * .7}px, ${y0 - up}px) rotate(${spin * .4}deg)${flipX(flip * .4)}`, opacity: 1, offset: .3, easing: "cubic-bezier(.3, 0, .7, 1)" },
+            { transform: `translate(${x0 + vx}px, ${H + 40}px) rotate(${spin}deg)${flipX(flip)}`, opacity: .9 }
           ];
           duration = 2600 + Math.random() * 1600; delay = Math.random() * 250;
         } else {
           const x = Math.random() * W, sway = (Math.random() * 2 - 1) * 90;
           frames = [
-            { transform: `translate(${x}px, -30px) rotate(0deg) rotateX(0deg)`, opacity: 1 },
-            { transform: `translate(${x + sway}px, ${H * .5}px) rotate(${spin * .5}deg) rotateX(${flip * .5}deg)`, offset: .5 },
-            { transform: `translate(${x - sway * .5}px, ${H + 40}px) rotate(${spin}deg) rotateX(${flip}deg)`, opacity: .9 }
+            { transform: `translate(${x}px, -30px) rotate(0deg)`, opacity: 1 },
+            { transform: `translate(${x + sway}px, ${H * .5}px) rotate(${spin * .5}deg)${flipX(flip * .5)}`, offset: .5 },
+            { transform: `translate(${x - sway * .5}px, ${H + 40}px) rotate(${spin}deg)${flipX(flip)}`, opacity: .9 }
           ];
           duration = 3200 + Math.random() * 2200; delay = 400 + Math.random() * 1600;
         }
@@ -1178,16 +1210,15 @@
     // Confettis : les trous du poinçon
     function punchConfetti() {
       const stamp = ticket.querySelector(".granted");
-      const box = ticket.getBoundingClientRect();
       const s = stamp.getBoundingClientRect();
-      const cx = s.left - box.left + s.width / 2, cy = s.top - box.top + s.height / 2;
+      const cx = s.left + s.width / 2, cy = s.top + s.height / 2;
       const colors = ["#ff9db5", "#4b2a8c", "#a8001c", "#1e3d37", "#ffffff"];
-      for (let i = 0; i < 34; i++) {
+      for (let i = 0; i < (lite ? 20 : 34); i++) {
         const c = document.createElement("span");
         c.className = "confetti";
         c.style.left = cx + "px"; c.style.top = cy + "px";
         c.style.background = colors[i % colors.length];
-        ticket.appendChild(c);
+        fx.appendChild(c);
         const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 140;
         c.animate([
           { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
